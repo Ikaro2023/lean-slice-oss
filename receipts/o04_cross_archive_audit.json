@@ -1,0 +1,1789 @@
+{
+  "chudnovsky_2610_26539": {
+    "archive": "chudnovsky_2610_26539",
+    "script_sha256": "9979ae8dcb41da3b59c62624a3ce6cc9e4190c13af64ddb8e038d5481c0e96e4",
+    "total_modules": 976,
+    "total_lines": 114709,
+    "total_decls_regex": 8191,
+    "decl_kinds_regex": {
+      "abbrev": 225,
+      "def": 1826,
+      "inductive": 2,
+      "instance": 313,
+      "lemma": 821,
+      "structure": 29,
+      "theorem": 4975
+    },
+    "total_local_edges": 1997,
+    "pure_leaf_modules_count": 120,
+    "top_pure_leaves": [
+      {
+        "module": "OAI.NumberTheory.PiExponent.Cohomology.FiniteCoverCohomology",
+        "lines": 1255,
+        "decls_regex": 101,
+        "dependents": 11
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Geometry.LineBundleTensor",
+        "lines": 330,
+        "decls_regex": 37,
+        "dependents": 10
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Geometry.ProjectiveCharts",
+        "lines": 201,
+        "decls_regex": 25,
+        "dependents": 9
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Approximation.WeightedSliceDegree",
+        "lines": 210,
+        "decls_regex": 24,
+        "dependents": 7
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Approximation.GlobalSectionClearing",
+        "lines": 490,
+        "decls_regex": 41,
+        "dependents": 6
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Jets.JetGeometry",
+        "lines": 272,
+        "decls_regex": 23,
+        "dependents": 6
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.LocalAlgebra.WeightedBezout",
+        "lines": 211,
+        "decls_regex": 19,
+        "dependents": 6
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Geometry.CurveParameterFinite",
+        "lines": 36,
+        "decls_regex": 2,
+        "dependents": 6
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.LocalAlgebra.QuotientLengthEquivalence",
+        "lines": 38,
+        "decls_regex": 2,
+        "dependents": 5
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Jets.NormalBasisRigidity",
+        "lines": 194,
+        "decls_regex": 11,
+        "dependents": 4
+      },
+      {
+        "module": "QuadraticPi.QuadraticRing",
+        "lines": 118,
+        "decls_regex": 11,
+        "dependents": 4
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Approximation.OpenBaseChange",
+        "lines": 67,
+        "decls_regex": 6,
+        "dependents": 4
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Ampleness.ReesPushdown",
+        "lines": 444,
+        "decls_regex": 47,
+        "dependents": 3
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Approximation.RowTranslation",
+        "lines": 373,
+        "decls_regex": 35,
+        "dependents": 3
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Ampleness.CoherentAffineFinite",
+        "lines": 311,
+        "decls_regex": 17,
+        "dependents": 3
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Polynomials.PolynomialFrameDegree",
+        "lines": 103,
+        "decls_regex": 13,
+        "dependents": 3
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.Cohomology.ProjectiveMonomialCech",
+        "lines": 108,
+        "decls_regex": 12,
+        "dependents": 3
+      },
+      {
+        "module": "QuadraticPi.LemniscateTransverseNormal",
+        "lines": 150,
+        "decls_regex": 12,
+        "dependents": 3
+      },
+      {
+        "module": "QuadraticPi.LemniscateTarget",
+        "lines": 86,
+        "decls_regex": 11,
+        "dependents": 3
+      },
+      {
+        "module": "OAI.NumberTheory.PiExponent.LocalAlgebra.RegularSequenceResolution",
+        "lines": 128,
+        "decls_regex": 8,
+        "dependents": 3
+      }
+    ],
+    "forbidden_hits": {},
+    "forbidden_sample_mods": {},
+    "cones": {
+      "QuadraticPi.LemniscateIrrationalityExponent": {
+        "cone_modules": 969,
+        "cone_lines": 113764,
+        "cone_decls_regex": 8169,
+        "unused_modules_outside_cone": 7,
+        "top_dominators": [
+          {
+            "module": "QuadraticPi.LemniscateActualMinorTransport",
+            "dom_modules": 968,
+            "dom_decls_regex": 8163,
+            "self_lines": 94
+          },
+          {
+            "module": "QuadraticPi.LemniscateSameMinorBound",
+            "dom_modules": 878,
+            "dom_decls_regex": 7069,
+            "self_lines": 114
+          },
+          {
+            "module": "QuadraticPi.LemniscateExponentConditional",
+            "dom_modules": 864,
+            "dom_decls_regex": 6962,
+            "self_lines": 224
+          },
+          {
+            "module": "QuadraticPi.LemniscateUnconditionalMinors",
+            "dom_modules": 855,
+            "dom_decls_regex": 6907,
+            "self_lines": 64
+          },
+          {
+            "module": "QuadraticPi.LemniscateGlobalInterpolationTheorem",
+            "dom_modules": 854,
+            "dom_decls_regex": 6905,
+            "self_lines": 40
+          },
+          {
+            "module": "QuadraticPi.LemniscateBlowupAmple",
+            "dom_modules": 556,
+            "dom_decls_regex": 3987,
+            "self_lines": 90
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.NumericalAmplenessTheorem",
+            "dom_modules": 94,
+            "dom_decls_regex": 441,
+            "self_lines": 75
+          },
+          {
+            "module": "QuadraticPi.LemniscateGlobalInterpolationThresholds",
+            "dom_modules": 82,
+            "dom_decls_regex": 587,
+            "self_lines": 64
+          },
+          {
+            "module": "QuadraticPi.LemniscateGlobalInterpolation",
+            "dom_modules": 81,
+            "dom_decls_regex": 584,
+            "self_lines": 130
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.LocalAlgebra.AffineLocalRegularBezout",
+            "dom_modules": 74,
+            "dom_decls_regex": 490,
+            "self_lines": 109
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.BlowupJetSurjectivityComplete",
+            "dom_modules": 73,
+            "dom_decls_regex": 524,
+            "self_lines": 24
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.GlobalReesCanonicalRecovery",
+            "dom_modules": 62,
+            "dom_decls_regex": 488,
+            "self_lines": 29
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Polynomials.HomogeneousListHistory",
+            "dom_modules": 62,
+            "dom_decls_regex": 386,
+            "self_lines": 193
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.NumericalEulerSlopeInputs",
+            "dom_modules": 60,
+            "dom_decls_regex": 284,
+            "self_lines": 91
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.AffineReesCanonicalRecovery",
+            "dom_modules": 55,
+            "dom_decls_regex": 440,
+            "self_lines": 33
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.LocalAlgebra.RegularCutHistory",
+            "dom_modules": 53,
+            "dom_decls_regex": 336,
+            "self_lines": 142
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.ReesSheafCanonicalValue",
+            "dom_modules": 51,
+            "dom_decls_regex": 427,
+            "self_lines": 52
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.LocalAlgebra.RegularParameterSelection",
+            "dom_modules": 32,
+            "dom_decls_regex": 147,
+            "self_lines": 123
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.CurveInequalityIntrinsic",
+            "dom_modules": 31,
+            "dom_decls_regex": 178,
+            "self_lines": 93
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.IntegralComponentAmple",
+            "dom_modules": 27,
+            "dom_decls_regex": 123,
+            "self_lines": 39
+          }
+        ],
+        "most_imported": [
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.SectionOpens",
+            "dependents_in_cone": 15,
+            "decls_regex": 15
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.ClosedAmpleRestriction",
+            "dependents_in_cone": 15,
+            "decls_regex": 4
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.CurveEuler",
+            "dependents_in_cone": 14,
+            "decls_regex": 15
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.LineBundleCoherent",
+            "dependents_in_cone": 14,
+            "decls_regex": 4
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.LineBundleProduct",
+            "dependents_in_cone": 13,
+            "decls_regex": 4
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.FrameSections",
+            "dependents_in_cone": 12,
+            "decls_regex": 15
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.FiniteCoverCohomology",
+            "dependents_in_cone": 11,
+            "decls_regex": 101
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.LineBundleTensor",
+            "dependents_in_cone": 10,
+            "decls_regex": 37
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.CoherentTwistPresentation",
+            "dependents_in_cone": 10,
+            "decls_regex": 34
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.FrameSubopens",
+            "dependents_in_cone": 10,
+            "decls_regex": 3
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.ProjectiveCharts",
+            "dependents_in_cone": 9,
+            "decls_regex": 25
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.LocalAlgebra.IdealModule",
+            "dependents_in_cone": 9,
+            "decls_regex": 25
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.LocalAlgebra.FiniteGlobalPresentation",
+            "dependents_in_cone": 9,
+            "decls_regex": 21
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Polynomials.FrameCoefficients",
+            "dependents_in_cone": 8,
+            "decls_regex": 20
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.IntegralLineSections",
+            "dependents_in_cone": 8,
+            "decls_regex": 12
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.ModuleLinePowerLaws",
+            "dependents_in_cone": 8,
+            "decls_regex": 7
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinates",
+            "dependents_in_cone": 7,
+            "decls_regex": 32
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.WeightedSliceDegree",
+            "dependents_in_cone": 7,
+            "decls_regex": 24
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.TensorPure",
+            "dependents_in_cone": 7,
+            "decls_regex": 19
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.ReesExceptional",
+            "dependents_in_cone": 7,
+            "decls_regex": 16
+          }
+        ]
+      },
+      "OAI.NumberTheory.PiExponent.Ampleness.BlowupJetSurjectivityComplete": {
+        "cone_modules": 225,
+        "cone_lines": 28423,
+        "cone_decls_regex": 2203,
+        "unused_modules_outside_cone": 751,
+        "top_dominators": [
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.BlowupJetReesReduction",
+            "dom_modules": 83,
+            "dom_decls_regex": 613,
+            "self_lines": 40
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.GlobalBlowupJetSurjectivity",
+            "dom_modules": 71,
+            "dom_decls_regex": 481,
+            "self_lines": 42
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.GlobalReesCanonicalRecovery",
+            "dom_modules": 70,
+            "dom_decls_regex": 591,
+            "self_lines": 29
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.BlowupJetSurjectivity",
+            "dom_modules": 70,
+            "dom_decls_regex": 479,
+            "self_lines": 74
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.SerreSectionLifting",
+            "dom_modules": 67,
+            "dom_decls_regex": 465,
+            "self_lines": 38
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.NoetherianAmpleSerreVanishing",
+            "dom_modules": 66,
+            "dom_decls_regex": 463,
+            "self_lines": 85
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.AffineReesCanonicalRecovery",
+            "dom_modules": 60,
+            "dom_decls_regex": 504,
+            "self_lines": 33
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.ReesSheafCanonicalValue",
+            "dom_modules": 56,
+            "dom_decls_regex": 491,
+            "self_lines": 52
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.ReesSheafCechRecovery",
+            "dom_modules": 25,
+            "dom_decls_regex": 146,
+            "self_lines": 209
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.ProjectiveSpaceSerre",
+            "dom_modules": 16,
+            "dom_decls_regex": 108,
+            "self_lines": 55
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.ReesCechRecovery",
+            "dom_modules": 12,
+            "dom_decls_regex": 83,
+            "self_lines": 55
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.GradedSerreVanishing",
+            "dom_modules": 10,
+            "dom_decls_regex": 80,
+            "self_lines": 77
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.ProjectiveCoordinateAcyclicity",
+            "dom_modules": 9,
+            "dom_decls_regex": 86,
+            "self_lines": 105
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.ReesSheafCechNaturality",
+            "dom_modules": 8,
+            "dom_decls_regex": 28,
+            "self_lines": 135
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Polynomials.GradedSerreStep",
+            "dom_modules": 7,
+            "dom_decls_regex": 48,
+            "self_lines": 74
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.NoetherianAmpleProjectiveSections",
+            "dom_modules": 7,
+            "dom_decls_regex": 43,
+            "self_lines": 112
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.GlobalBlowupGluing",
+            "dom_modules": 6,
+            "dom_decls_regex": 89,
+            "self_lines": 243
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.SerreAssembly",
+            "dom_modules": 6,
+            "dom_decls_regex": 35,
+            "self_lines": 79
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinatePullback",
+            "dom_modules": 6,
+            "dom_decls_regex": 28,
+            "self_lines": 66
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.FiniteReesComparison",
+            "dom_modules": 6,
+            "dom_decls_regex": 20,
+            "self_lines": 70
+          }
+        ],
+        "most_imported": [
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.FrameSections",
+            "dependents_in_cone": 10,
+            "decls_regex": 15
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.FiniteCoverCohomology",
+            "dependents_in_cone": 9,
+            "decls_regex": 101
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.LineBundleTensor",
+            "dependents_in_cone": 9,
+            "decls_regex": 37
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.SectionOpens",
+            "dependents_in_cone": 8,
+            "decls_regex": 15
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.LocalAlgebra.FiniteGlobalPresentation",
+            "dependents_in_cone": 7,
+            "decls_regex": 21
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.LineBundleCoherent",
+            "dependents_in_cone": 7,
+            "decls_regex": 4
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.CoherentTwistPresentation",
+            "dependents_in_cone": 6,
+            "decls_regex": 34
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Polynomials.FrameCoefficients",
+            "dependents_in_cone": 6,
+            "decls_regex": 20
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.TensorPure",
+            "dependents_in_cone": 6,
+            "decls_regex": 19
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.ReesExceptional",
+            "dependents_in_cone": 6,
+            "decls_regex": 16
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.FrameSubopens",
+            "dependents_in_cone": 6,
+            "decls_regex": 3
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.GradedCech",
+            "dependents_in_cone": 5,
+            "decls_regex": 43
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Approximation.GlobalSectionClearing",
+            "dependents_in_cone": 5,
+            "decls_regex": 41
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.CechHigher",
+            "dependents_in_cone": 5,
+            "decls_regex": 41
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinates",
+            "dependents_in_cone": 5,
+            "decls_regex": 32
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Geometry.ProjectiveCharts",
+            "dependents_in_cone": 5,
+            "decls_regex": 25
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Ampleness.BlowupIdeal",
+            "dependents_in_cone": 5,
+            "decls_regex": 24
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.CurveEuler",
+            "dependents_in_cone": 5,
+            "decls_regex": 15
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.FreeCechSections",
+            "dependents_in_cone": 4,
+            "decls_regex": 21
+          },
+          {
+            "module": "OAI.NumberTheory.PiExponent.Cohomology.ProjectiveMonomialCechHigher",
+            "dependents_in_cone": 4,
+            "decls_regex": 17
+          }
+        ]
+      }
+    },
+    "standalone_subgraphs_count": 3,
+    "standalone_subgraphs": [
+      {
+        "prefix": "OAI",
+        "modules": 828,
+        "lines": 92253,
+        "decls_regex": 6613,
+        "ext_local_imports": [],
+        "ext_local_count": 0,
+        "uses_mathlib": true
+      },
+      {
+        "prefix": "OAI.NumberTheory",
+        "modules": 828,
+        "lines": 92253,
+        "decls_regex": 6613,
+        "ext_local_imports": [],
+        "ext_local_count": 0,
+        "uses_mathlib": true
+      },
+      {
+        "prefix": "OAI.NumberTheory.PiExponent",
+        "modules": 828,
+        "lines": 92253,
+        "decls_regex": 6613,
+        "ext_local_imports": [],
+        "ext_local_count": 0,
+        "uses_mathlib": true
+      }
+    ],
+    "near_standalone_subgraphs_le3_ext": []
+  },
+  "lsernau_grh_compact": {
+    "archive": "lsernau_grh_compact",
+    "script_sha256": "9979ae8dcb41da3b59c62624a3ce6cc9e4190c13af64ddb8e038d5481c0e96e4",
+    "total_modules": 794,
+    "total_lines": 112827,
+    "total_decls_regex": 10946,
+    "decl_kinds_regex": {
+      "abbrev": 780,
+      "class": 86,
+      "def": 2128,
+      "inductive": 3,
+      "instance": 699,
+      "lemma": 7074,
+      "structure": 162,
+      "theorem": 14
+    },
+    "total_local_edges": 1398,
+    "pure_leaf_modules_count": 2,
+    "top_pure_leaves": [
+      {
+        "module": "Lib.General.LinearAlgebra.Base",
+        "lines": 155,
+        "decls_regex": 31,
+        "dependents": 11
+      },
+      {
+        "module": "Statements",
+        "lines": 16,
+        "decls_regex": 4,
+        "dependents": 1
+      }
+    ],
+    "forbidden_hits": {},
+    "forbidden_sample_mods": {},
+    "cones": {
+      "Main": {
+        "cone_modules": 794,
+        "cone_lines": 112827,
+        "cone_decls_regex": 10946,
+        "unused_modules_outside_cone": 0,
+        "top_dominators": [
+          {
+            "module": "New.Main",
+            "dom_modules": 793,
+            "dom_decls_regex": 10941,
+            "self_lines": 204
+          },
+          {
+            "module": "New.Endgame.LongForms",
+            "dom_modules": 582,
+            "dom_decls_regex": 7058,
+            "self_lines": 92
+          },
+          {
+            "module": "Lib.GaloisRep.Main.AvatarCompatibility",
+            "dom_modules": 117,
+            "dom_decls_regex": 1414,
+            "self_lines": 211
+          },
+          {
+            "module": "Lib.GaloisRep.Main.SeedRepresentation",
+            "dom_modules": 111,
+            "dom_decls_regex": 1379,
+            "self_lines": 164
+          },
+          {
+            "module": "Lib.Cohomology.PointClass.GaloisRep",
+            "dom_modules": 75,
+            "dom_decls_regex": 1079,
+            "self_lines": 285
+          },
+          {
+            "module": "New.Selmer.FitTwistsExist",
+            "dom_modules": 61,
+            "dom_decls_regex": 499,
+            "self_lines": 65
+          },
+          {
+            "module": "New.Filling.FillingTheorem",
+            "dom_modules": 21,
+            "dom_decls_regex": 238,
+            "self_lines": 47
+          },
+          {
+            "module": "Lib.Shimura.IntegralModel.ModelExistence",
+            "dom_modules": 21,
+            "dom_decls_regex": 216,
+            "self_lines": 101
+          },
+          {
+            "module": "New.Selmer.DenominatorBound",
+            "dom_modules": 19,
+            "dom_decls_regex": 85,
+            "self_lines": 166
+          },
+          {
+            "module": "New.Seesaw.BesselGeneric",
+            "dom_modules": 13,
+            "dom_decls_regex": 111,
+            "self_lines": 123
+          },
+          {
+            "module": "New.Exchange.ExchangeTheorem",
+            "dom_modules": 13,
+            "dom_decls_regex": 43,
+            "self_lines": 46
+          },
+          {
+            "module": "New.Columns.TwistedHeckeType",
+            "dom_modules": 12,
+            "dom_decls_regex": 110,
+            "self_lines": 239
+          },
+          {
+            "module": "Lib.ClassField.GaloisCohomology.TameCocycles",
+            "dom_modules": 12,
+            "dom_decls_regex": 58,
+            "self_lines": 84
+          },
+          {
+            "module": "New.Exchange.EqualRankValue",
+            "dom_modules": 12,
+            "dom_decls_regex": 42,
+            "self_lines": 209
+          },
+          {
+            "module": "New.Lift.ExponentTheorems",
+            "dom_modules": 11,
+            "dom_decls_regex": 186,
+            "self_lines": 139
+          },
+          {
+            "module": "Lib.PadicComparison.HodgeTate.HodgeTateVectors",
+            "dom_modules": 11,
+            "dom_decls_regex": 66,
+            "self_lines": 53
+          },
+          {
+            "module": "Lib.ClassField.GreenbergWiles.SelmerMembership",
+            "dom_modules": 11,
+            "dom_decls_regex": 52,
+            "self_lines": 25
+          },
+          {
+            "module": "New.Exchange.RealPair",
+            "dom_modules": 11,
+            "dom_decls_regex": 35,
+            "self_lines": 132
+          },
+          {
+            "module": "Lib.LocalGL.Green.CuspidalAtScalars",
+            "dom_modules": 10,
+            "dom_decls_regex": 142,
+            "self_lines": 63
+          },
+          {
+            "module": "New.Filling.FillingData",
+            "dom_modules": 10,
+            "dom_decls_regex": 91,
+            "self_lines": 149
+          }
+        ],
+        "most_imported": [
+          {
+            "module": "Lib.General.LinearAlgebra.Base",
+            "dependents_in_cone": 11,
+            "decls_regex": 31
+          },
+          {
+            "module": "Lib.Cohomology.Etale.TestRings",
+            "dependents_in_cone": 7,
+            "decls_regex": 13
+          },
+          {
+            "module": "Lib.Shimura.IntegralModel.NeatLevel",
+            "dependents_in_cone": 6,
+            "decls_regex": 41
+          },
+          {
+            "module": "Lib.Adelic.Witt.FrameAction",
+            "dependents_in_cone": 6,
+            "decls_regex": 29
+          },
+          {
+            "module": "Lib.General.Analysis.OstrowskiTaussky",
+            "dependents_in_cone": 6,
+            "decls_regex": 16
+          },
+          {
+            "module": "Lib.General.LinearAlgebra.CommonEigenvectors",
+            "dependents_in_cone": 6,
+            "decls_regex": 12
+          },
+          {
+            "module": "Lib.General.Groups.ValuationPair",
+            "dependents_in_cone": 5,
+            "decls_regex": 78
+          },
+          {
+            "module": "New.Seesaw.IndexTypes",
+            "dependents_in_cone": 5,
+            "decls_regex": 73
+          },
+          {
+            "module": "Lib.General.LinearAlgebra.ExpSurjective",
+            "dependents_in_cone": 5,
+            "decls_regex": 45
+          },
+          {
+            "module": "Lib.Weil.Unramified.SphericalHecke",
+            "dependents_in_cone": 5,
+            "decls_regex": 39
+          },
+          {
+            "module": "Lib.Adelic.Witt.SpaceOperations",
+            "dependents_in_cone": 5,
+            "decls_regex": 33
+          },
+          {
+            "module": "Lib.Weil.DualPair.PairSumNegation",
+            "dependents_in_cone": 5,
+            "decls_regex": 33
+          },
+          {
+            "module": "Lib.General.Algebra.AdicRingHomExt",
+            "dependents_in_cone": 5,
+            "decls_regex": 30
+          },
+          {
+            "module": "Lib.Adelic.Adeles.AdeleIdempotent",
+            "dependents_in_cone": 5,
+            "decls_regex": 27
+          },
+          {
+            "module": "Lib.ClassField.Places.AdeleNorm",
+            "dependents_in_cone": 5,
+            "decls_regex": 23
+          },
+          {
+            "module": "Lib.Weil.Lift.Staircase",
+            "dependents_in_cone": 5,
+            "decls_regex": 21
+          },
+          {
+            "module": "Lib.ClassField.Places.UnramifiedCharacters",
+            "dependents_in_cone": 5,
+            "decls_regex": 20
+          },
+          {
+            "module": "Lib.Adelic.CuspForms.Petersson",
+            "dependents_in_cone": 5,
+            "decls_regex": 13
+          },
+          {
+            "module": "Lib.Weil.MixedModel.EquivariantCoefficients",
+            "dependents_in_cone": 5,
+            "decls_regex": 13
+          },
+          {
+            "module": "Lib.Weil.DualPair.ThetaIntegralLaws",
+            "dependents_in_cone": 5,
+            "decls_regex": 12
+          }
+        ]
+      }
+    },
+    "standalone_subgraphs_count": 1,
+    "standalone_subgraphs": [
+      {
+        "prefix": "Lib",
+        "modules": 573,
+        "lines": 77850,
+        "decls_regex": 8326,
+        "ext_local_imports": [],
+        "ext_local_count": 0,
+        "uses_mathlib": true
+      }
+    ],
+    "near_standalone_subgraphs_le3_ext": [
+      {
+        "prefix": "Lib.GaloisRep.Pseudocharacter",
+        "modules": 2,
+        "lines": 363,
+        "decls_regex": 35,
+        "ext_local_imports": [
+          "Lib.General.LinearAlgebra.CommonEigenvectors"
+        ],
+        "ext_local_count": 1,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.LocalGL.TaylorWiles",
+        "modules": 2,
+        "lines": 217,
+        "decls_regex": 21,
+        "ext_local_imports": [
+          "Lib.Adelic.CuspForms.BaseLevel"
+        ],
+        "ext_local_count": 1,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.PadicComparison.Duality",
+        "modules": 2,
+        "lines": 300,
+        "decls_regex": 26,
+        "ext_local_imports": [
+          "Lib.Cohomology.ProjectiveLine.LineChernClass"
+        ],
+        "ext_local_count": 1,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "New.Heights",
+        "modules": 2,
+        "lines": 226,
+        "decls_regex": 18,
+        "ext_local_imports": [
+          "Lib.CM.Genus.QuadraticZeta"
+        ],
+        "ext_local_count": 1,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "New.SiegelWeil",
+        "modules": 2,
+        "lines": 267,
+        "decls_regex": 8,
+        "ext_local_imports": [
+          "New.Exchange.AlgebraicPartDefs"
+        ],
+        "ext_local_count": 1,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Analytic",
+        "modules": 5,
+        "lines": 702,
+        "decls_regex": 41,
+        "ext_local_imports": [
+          "Lib.General.NumberTheory.QuadFieldSplitting",
+          "Lib.General.NumberTheory.ZeroSymmetry"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.PadicHodge.Limit",
+        "modules": 3,
+        "lines": 303,
+        "decls_regex": 15,
+        "ext_local_imports": [
+          "Lib.PadicHodge.Comparison.CrystallineLimit",
+          "Lib.PadicHodge.Crystalline.HodgeTateFrame"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.SiegelWeil.Tower",
+        "modules": 3,
+        "lines": 382,
+        "decls_regex": 16,
+        "ext_local_imports": [
+          "Lib.Weil.DualPair.ThetaIntegralLaws",
+          "Lib.Weil.MixedModel.EquivariantCoefficients"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Adelic.Poincare",
+        "modules": 2,
+        "lines": 107,
+        "decls_regex": 17,
+        "ext_local_imports": [
+          "Lib.DiscreteSeries.Bruhat.BigCell",
+          "Lib.DiscreteSeries.Bruhat.FloorGroups"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.GaloisRep.Hilbert90",
+        "modules": 2,
+        "lines": 283,
+        "decls_regex": 19,
+        "ext_local_imports": [
+          "Lib.Adelic.Adeles.AdeleIdempotent",
+          "Lib.General.LinearAlgebra.ValuedMatrix"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.PadicHodge.BlochKato",
+        "modules": 2,
+        "lines": 218,
+        "decls_regex": 10,
+        "ext_local_imports": [
+          "Lib.PadicHodge.Crystalline.Jumps",
+          "Lib.PadicHodge.Crystalline.PairingDefs"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.PadicHodge.TateSen",
+        "modules": 2,
+        "lines": 200,
+        "decls_regex": 22,
+        "ext_local_imports": [
+          "Lib.ClassField.Places.CyclotomicRamification",
+          "Lib.PadicHodge.Crystalline.Defs"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Shimura.CongruenceRelation",
+        "modules": 2,
+        "lines": 348,
+        "decls_regex": 11,
+        "ext_local_imports": [
+          "Lib.Shimura.IntegralModel.UniversalPoints",
+          "Lib.Shimura.ThetaGroup.ComplexComparison"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Shimura.Deformation",
+        "modules": 2,
+        "lines": 311,
+        "decls_regex": 21,
+        "ext_local_imports": [
+          "Lib.Shimura.CongruenceRelation.KernelReduction",
+          "Lib.Shimura.Uniformisation.LiftedIsogenies"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Weil.GaussSum",
+        "modules": 2,
+        "lines": 331,
+        "decls_regex": 43,
+        "ext_local_imports": [
+          "Lib.General.LinearAlgebra.AdelicRingDefs",
+          "Lib.General.LinearAlgebra.PartnerAlgebra"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.DiscreteSeries.Haar",
+        "modules": 8,
+        "lines": 586,
+        "decls_regex": 74,
+        "ext_local_imports": [
+          "Lib.Adelic.QuotientMeasure.CocompactIntegrable",
+          "Lib.DiscreteSeries.FlenstedJensen.RightDerivatives",
+          "Lib.General.LinearAlgebra.HuaIntegral"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "New.Lift",
+        "modules": 8,
+        "lines": 1873,
+        "decls_regex": 141,
+        "ext_local_imports": [
+          "Lib.PadicHodge.BlochKato.BlochKato",
+          "Lib.PadicHodge.Crystalline.GoodCriterion",
+          "Lib.PadicHodge.WachGamma.GaloisOnFrames"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.PadicComparison.HodgeTate",
+        "modules": 6,
+        "lines": 683,
+        "decls_regex": 81,
+        "ext_local_imports": [
+          "Lib.Cohomology.Duality.Contraction",
+          "Lib.PadicComparison.Crystalline.TestGenericFibre",
+          "Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Adelic.QuotientMeasure",
+        "modules": 5,
+        "lines": 695,
+        "decls_regex": 65,
+        "ext_local_imports": [
+          "Lib.DiscreteSeries.CuspKernel.CircleMean",
+          "Lib.General.Measure.SubgroupIntegral",
+          "Lib.Weil.Construction.SubmoduleNormedSpace"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Shimura.GoodReduction",
+        "modules": 5,
+        "lines": 748,
+        "decls_regex": 68,
+        "ext_local_imports": [
+          "Lib.CM.Sigma.SigmaFunction",
+          "Lib.Shimura.AbelianScheme.ThetaFamily",
+          "Lib.Shimura.ThetaModuli.FamilyFromPoints"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.General.Analysis",
+        "modules": 4,
+        "lines": 452,
+        "decls_regex": 51,
+        "ext_local_imports": [
+          "Lib.Adelic.QuotientMeasure.PeriodicMean",
+          "Lib.Adelic.QuotientMeasure.Unimodular",
+          "Lib.General.LinearAlgebra.Base"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Adelic.Landherr",
+        "modules": 3,
+        "lines": 195,
+        "decls_regex": 10,
+        "ext_local_imports": [
+          "Lib.Adelic.Adeles.MatrixApprox",
+          "Lib.Adelic.Reduction.MinkowskiSecond",
+          "Lib.ClassField.Global.CMNorms"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.CM.LocalHeight",
+        "modules": 3,
+        "lines": 521,
+        "decls_regex": 53,
+        "ext_local_imports": [
+          "Lib.CM.KroneckerLimit.LogTheta",
+          "Lib.General.Algebra.AdicRingHomExt",
+          "Lib.General.Algebra.JetChainRule"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.General.Measure",
+        "modules": 3,
+        "lines": 428,
+        "decls_regex": 60,
+        "ext_local_imports": [
+          "Lib.DiscreteSeries.Bruhat.EichlerMaps",
+          "Lib.General.LinearAlgebra.ColumnLattices",
+          "Lib.General.LinearAlgebra.PartialDerivComm"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.PadicHodge.WachGamma",
+        "modules": 3,
+        "lines": 524,
+        "decls_regex": 99,
+        "ext_local_imports": [
+          "Lib.PadicHodge.Herr.GaloisLattices",
+          "Lib.PadicHodge.WachKisin.DeRhamValues",
+          "Lib.PadicHodge.WachKisin.FrameTheorem"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Shimura.TraceFormula",
+        "modules": 3,
+        "lines": 216,
+        "decls_regex": 6,
+        "ext_local_imports": [
+          "Lib.Shimura.HeckeTower.GroupRingOperators",
+          "Lib.Shimura.HeckeTower.WildType",
+          "Lib.Shimura.Transfer.MarkedPairs"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.SiegelWeil.Formula",
+        "modules": 3,
+        "lines": 487,
+        "decls_regex": 29,
+        "ext_local_imports": [
+          "Lib.Weil.DualPair.ThetaIntegralLaws",
+          "Lib.Weil.MixedModel.EquivariantCoefficients",
+          "Lib.Weil.Unramified.HeckeTransfer"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Cyclotomic.Kolyvagin",
+        "modules": 2,
+        "lines": 486,
+        "decls_regex": 21,
+        "ext_local_imports": [
+          "Lib.ClassField.GaloisCohomology.TameCocycles",
+          "Lib.ClassField.Places.Conjugation",
+          "Lib.PadicHodge.Crystalline.RegularityFrobenius"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.LocalGL.Shintani",
+        "modules": 2,
+        "lines": 681,
+        "decls_regex": 59,
+        "ext_local_imports": [
+          "Lib.Adelic.Witt.SpaceOperations",
+          "Lib.LocalGL.Green.LabelDegree",
+          "Lib.LocalGL.Green.LabelIdempotents"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Shimura.HeckeTower",
+        "modules": 2,
+        "lines": 307,
+        "decls_regex": 33,
+        "ext_local_imports": [
+          "Lib.Shimura.Uniformisation.Frames",
+          "Lib.Shimura.Uniformisation.RiemannFormAdelic",
+          "Lib.Weil.Unramified.SphericalHecke"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      }
+    ]
+  },
+  "lsernau_grh_full": {
+    "archive": "lsernau_grh_full",
+    "script_sha256": "9979ae8dcb41da3b59c62624a3ce6cc9e4190c13af64ddb8e038d5481c0e96e4",
+    "total_modules": 803,
+    "total_lines": 477124,
+    "total_decls_regex": 23839,
+    "decl_kinds_regex": {
+      "abbrev": 1045,
+      "class": 85,
+      "def": 3329,
+      "inductive": 9,
+      "instance": 749,
+      "lemma": 16684,
+      "structure": 395,
+      "theorem": 1543
+    },
+    "total_local_edges": 1733,
+    "pure_leaf_modules_count": 2,
+    "top_pure_leaves": [
+      {
+        "module": "Statements",
+        "lines": 16,
+        "decls_regex": 4,
+        "dependents": 1
+      },
+      {
+        "module": "Lib.Speed",
+        "lines": 77,
+        "decls_regex": 2,
+        "dependents": 1
+      }
+    ],
+    "forbidden_hits": {},
+    "forbidden_sample_mods": {},
+    "cones": {
+      "Main": {
+        "cone_modules": 803,
+        "cone_lines": 477124,
+        "cone_decls_regex": 23839,
+        "unused_modules_outside_cone": 0,
+        "top_dominators": [
+          {
+            "module": "New.Main",
+            "dom_modules": 802,
+            "dom_decls_regex": 23834,
+            "self_lines": 65
+          },
+          {
+            "module": "New.Reduction.OneSidedBound",
+            "dom_modules": 801,
+            "dom_decls_regex": 23832,
+            "self_lines": 269
+          },
+          {
+            "module": "New.Reduction.MainInequality",
+            "dom_modules": 606,
+            "dom_decls_regex": 16970,
+            "self_lines": 158
+          },
+          {
+            "module": "New.Determinant.Twist.LongForms",
+            "dom_modules": 228,
+            "dom_decls_regex": 5933,
+            "self_lines": 250
+          },
+          {
+            "module": "Lib.GaloisRep.Main.AllRanks",
+            "dom_modules": 93,
+            "dom_decls_regex": 2332,
+            "self_lines": 798
+          },
+          {
+            "module": "Lib.ClassField.Avatar.LocalGlobalCompatibility",
+            "dom_modules": 91,
+            "dom_decls_regex": 2286,
+            "self_lines": 226
+          },
+          {
+            "module": "Lib.GaloisRep.Main.OddRank",
+            "dom_modules": 90,
+            "dom_decls_regex": 2282,
+            "self_lines": 517
+          },
+          {
+            "module": "Lib.GaloisRep.Main.SplitCase",
+            "dom_modules": 89,
+            "dom_decls_regex": 2267,
+            "self_lines": 669
+          },
+          {
+            "module": "Lib.GaloisRep.Main.SeedRepresentation",
+            "dom_modules": 86,
+            "dom_decls_regex": 2204,
+            "self_lines": 862
+          },
+          {
+            "module": "New.Congruences.FitTwistsExist",
+            "dom_modules": 74,
+            "dom_decls_regex": 2002,
+            "self_lines": 535
+          },
+          {
+            "module": "New.Spanning.SecondMoment.SpanningTheorem",
+            "dom_modules": 58,
+            "dom_decls_regex": 1472,
+            "self_lines": 368
+          },
+          {
+            "module": "Lib.Shimura.Eigenspace",
+            "dom_modules": 46,
+            "dom_decls_regex": 1219,
+            "self_lines": 769
+          },
+          {
+            "module": "New.Reduction.ShortAndEnough",
+            "dom_modules": 36,
+            "dom_decls_regex": 1056,
+            "self_lines": 457
+          },
+          {
+            "module": "New.Spanning.Unfolding.Moments",
+            "dom_modules": 34,
+            "dom_decls_regex": 804,
+            "self_lines": 1253
+          },
+          {
+            "module": "New.Spanning.Unfolding.MomentBounds",
+            "dom_modules": 31,
+            "dom_decls_regex": 723,
+            "self_lines": 517
+          },
+          {
+            "module": "New.Congruences.FirstOrder.DenominatorBound",
+            "dom_modules": 24,
+            "dom_decls_regex": 655,
+            "self_lines": 1333
+          },
+          {
+            "module": "New.Spanning.MainTerm.EnergyEstimate",
+            "dom_modules": 21,
+            "dom_decls_regex": 496,
+            "self_lines": 686
+          },
+          {
+            "module": "New.Spanning.MainTerm.FiniteSieveSystem",
+            "dom_modules": 20,
+            "dom_decls_regex": 481,
+            "self_lines": 332
+          },
+          {
+            "module": "New.Congruences.Selmer.TwistingTheorem",
+            "dom_modules": 20,
+            "dom_decls_regex": 432,
+            "self_lines": 451
+          },
+          {
+            "module": "New.UpperBound.Divisibility.LocalDivisibility",
+            "dom_modules": 17,
+            "dom_decls_regex": 600,
+            "self_lines": 528
+          }
+        ],
+        "most_imported": [
+          {
+            "module": "Lib.Base",
+            "dependents_in_cone": 20,
+            "decls_regex": 1
+          },
+          {
+            "module": "Lib.Shimura.Uniformisation.HolomorphicFamilies",
+            "dependents_in_cone": 11,
+            "decls_regex": 51
+          },
+          {
+            "module": "Lib.General.NumberTheory.PadicLimitsValuation",
+            "dependents_in_cone": 11,
+            "decls_regex": 29
+          },
+          {
+            "module": "Lib.Cohomology.Etale.Basic",
+            "dependents_in_cone": 10,
+            "decls_regex": 137
+          },
+          {
+            "module": "Lib.General.Groups.CongruenceSubgroups",
+            "dependents_in_cone": 10,
+            "decls_regex": 67
+          },
+          {
+            "module": "New.UpperBound.Objects.Rows",
+            "dependents_in_cone": 9,
+            "decls_regex": 57
+          },
+          {
+            "module": "Lib.General.Analysis.HolomorphicIntegrals",
+            "dependents_in_cone": 9,
+            "decls_regex": 32
+          },
+          {
+            "module": "Lib.General.LinearAlgebra.Eigenvalues",
+            "dependents_in_cone": 9,
+            "decls_regex": 31
+          },
+          {
+            "module": "Lib.General.LinearAlgebra.BlockEmbeddings",
+            "dependents_in_cone": 9,
+            "decls_regex": 28
+          },
+          {
+            "module": "Lib.Adelic.Unitary.Defs",
+            "dependents_in_cone": 8,
+            "decls_regex": 77
+          },
+          {
+            "module": "Lib.Shimura.HeckeTower.HeckeData",
+            "dependents_in_cone": 8,
+            "decls_regex": 73
+          },
+          {
+            "module": "Lib.PadicComparison.Descent.TestCategory",
+            "dependents_in_cone": 8,
+            "decls_regex": 67
+          },
+          {
+            "module": "Lib.Adelic.Witt.WittTheorem",
+            "dependents_in_cone": 8,
+            "decls_regex": 46
+          },
+          {
+            "module": "Lib.Weil.Unramified.HeckeGL",
+            "dependents_in_cone": 8,
+            "decls_regex": 44
+          },
+          {
+            "module": "Lib.GLn.SchurModule.Basic",
+            "dependents_in_cone": 7,
+            "decls_regex": 83
+          },
+          {
+            "module": "Lib.Adelic.QuotientMeasure.Basic",
+            "dependents_in_cone": 7,
+            "decls_regex": 65
+          },
+          {
+            "module": "Lib.ClassField.Global.CMSplittingCharacters",
+            "dependents_in_cone": 7,
+            "decls_regex": 48
+          },
+          {
+            "module": "Lib.Shimura.HeckeTower.Model",
+            "dependents_in_cone": 7,
+            "decls_regex": 44
+          },
+          {
+            "module": "Lib.ClassField.HeckeCharacter.SplitTameCharacters",
+            "dependents_in_cone": 7,
+            "decls_regex": 27
+          },
+          {
+            "module": "Lib.ClassField.HeckeCharacter.TameModulus",
+            "dependents_in_cone": 7,
+            "decls_regex": 26
+          }
+        ]
+      }
+    },
+    "standalone_subgraphs_count": 1,
+    "standalone_subgraphs": [
+      {
+        "prefix": "Lib",
+        "modules": 495,
+        "lines": 285088,
+        "decls_regex": 14649,
+        "ext_local_imports": [],
+        "ext_local_count": 0,
+        "uses_mathlib": true
+      }
+    ],
+    "near_standalone_subgraphs_le3_ext": [
+      {
+        "prefix": "Lib.Adelic.QuotientMeasure",
+        "modules": 4,
+        "lines": 2026,
+        "decls_regex": 103,
+        "ext_local_imports": [
+          "Lib.General.Measure.IdempotentKernel"
+        ],
+        "ext_local_count": 1,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Analytic.PrimeNumberTheorem",
+        "modules": 3,
+        "lines": 971,
+        "decls_regex": 36,
+        "ext_local_imports": [
+          "Lib.Analytic.EntireLFunction"
+        ],
+        "ext_local_count": 1,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.GLn.Branching",
+        "modules": 2,
+        "lines": 1238,
+        "decls_regex": 43,
+        "ext_local_imports": [
+          "Lib.GLn.SchurModule.LeadingRows"
+        ],
+        "ext_local_count": 1,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.GaloisRep.Hilbert90",
+        "modules": 2,
+        "lines": 1236,
+        "decls_regex": 47,
+        "ext_local_imports": [
+          "Lib.General.LinearAlgebra.MatrixPolynomials"
+        ],
+        "ext_local_count": 1,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Analytic",
+        "modules": 10,
+        "lines": 3545,
+        "decls_regex": 149,
+        "ext_local_imports": [
+          "Lib.Base",
+          "Lib.General.NumberTheory.ImaginaryQuadraticField"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.ClassField.GreenbergWiles",
+        "modules": 6,
+        "lines": 3971,
+        "decls_regex": 129,
+        "ext_local_imports": [
+          "Lib.ClassField.Global.Chebotarev",
+          "Lib.ClassField.Global.ExistenceTheorem"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Adelic.Hecke",
+        "modules": 2,
+        "lines": 1243,
+        "decls_regex": 88,
+        "ext_local_imports": [
+          "Lib.Adelic.QuotientMeasure.Basic",
+          "Lib.Base"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.PadicComparison.Duality",
+        "modules": 2,
+        "lines": 1705,
+        "decls_regex": 58,
+        "ext_local_imports": [
+          "Lib.Cohomology.ProjectiveLine.ChernClass",
+          "Lib.Cohomology.ProjectiveLine.TiltedLineFormula"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Shimura.Deformation",
+        "modules": 2,
+        "lines": 1361,
+        "decls_regex": 31,
+        "ext_local_imports": [
+          "Lib.General.Geometry.SerreTheorem",
+          "Lib.Shimura.CongruenceRelation.KernelReduction"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Shimura.ThetaNormality",
+        "modules": 2,
+        "lines": 1434,
+        "decls_regex": 42,
+        "ext_local_imports": [
+          "Lib.Shimura.GoodReduction.TorsionSizes",
+          "Lib.Shimura.ThetaModuli.PELThetaTori"
+        ],
+        "ext_local_count": 2,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "New.Congruences.Lifting",
+        "modules": 11,
+        "lines": 9085,
+        "decls_regex": 414,
+        "ext_local_imports": [
+          "Lib.General.Algebra.IntegralPowerSeries",
+          "Lib.General.LinearAlgebra.MatrixNormBounds",
+          "Lib.PadicHodge.Kisin.FrameTheorem"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "New.Derivatives.Sharpness",
+        "modules": 6,
+        "lines": 3199,
+        "decls_regex": 178,
+        "ext_local_imports": [
+          "New.Derivatives.FormalGroup.ThetaProducts",
+          "New.Derivatives.Vacuum.Scale",
+          "New.UpperBound.Size.ShortColumns"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.DiscreteSeries.Character",
+        "modules": 4,
+        "lines": 3117,
+        "decls_regex": 128,
+        "ext_local_imports": [
+          "Lib.DiscreteSeries.Rigidity.KernelFixes",
+          "Lib.GLn.SchurModule.SchurOrthogonality",
+          "Lib.General.LinearAlgebra.Eigenvalues"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.ClassField.HeckeL",
+        "modules": 3,
+        "lines": 2025,
+        "decls_regex": 83,
+        "ext_local_imports": [
+          "Lib.Adelic.Adeles.IdeleModulus",
+          "Lib.ClassField.Places.Ideles",
+          "Lib.General.Analysis.HolomorphicIntegrals"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.Shimura.CongruenceRelation",
+        "modules": 3,
+        "lines": 2159,
+        "decls_regex": 65,
+        "ext_local_imports": [
+          "Lib.Cohomology.SmoothBaseChange",
+          "Lib.Shimura.HeckeTower.Model",
+          "Lib.Shimura.IntegralModel.UniversalFamily"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "New.Reduction.Lattices",
+        "modules": 3,
+        "lines": 1014,
+        "decls_regex": 64,
+        "ext_local_imports": [
+          "Lib.General.Algebra.FittingIdealsAndLengths",
+          "Lib.General.LinearAlgebra.GramDeterminant",
+          "Lib.General.NumberTheory.PadicLimitsValuation"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.PadicComparison.Crystalline",
+        "modules": 2,
+        "lines": 1862,
+        "decls_regex": 60,
+        "ext_local_imports": [
+          "Lib.PadicComparison.Completion",
+          "Lib.PadicComparison.Primitive.PeriodCoefficients",
+          "Lib.PadicComparison.ToricTower"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": false
+      },
+      {
+        "prefix": "Lib.SiegelWeil.UnramifiedSeries",
+        "modules": 2,
+        "lines": 1334,
+        "decls_regex": 71,
+        "ext_local_imports": [
+          "Lib.Adelic.AutomorphicForms.PAdicGauge",
+          "Lib.ClassField.HeckeCharacter.TameModulus",
+          "Lib.SiegelWeil.NeighbourLattices"
+        ],
+        "ext_local_count": 3,
+        "uses_mathlib": true
+      }
+    ]
+  }
+}

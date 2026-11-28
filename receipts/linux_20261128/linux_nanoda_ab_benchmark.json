@@ -1,0 +1,720 @@
+{
+  "platform": "linux",
+  "exports": {
+    "dvr": {
+      "upstream_unpatched": {
+        "label": "dvr_upstream_unpatched",
+        "export_file": "DVRConductorNoGoingUp.export",
+        "export_mib": 34.38,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 2.096,
+        "rusage": {
+          "maxrss_mib": 46.61,
+          "minflt": 13797,
+          "majflt": 0,
+          "utime_sec": 2.028,
+          "stime_sec": 0.052
+        },
+        "proc_status_peak_mib": {
+          "RssAnon": 44.75,
+          "RssFile": 1.88,
+          "VmData": 90.34,
+          "VmHWM": 47.67,
+          "VmPeak": 213.1,
+          "VmRSS": 47.67,
+          "VmSize": 149.12
+        },
+        "disk_arena_mib": 0.0,
+        "max_visible_arena_files_during_run": 0,
+        "arena_dir_exists_after_exit": false,
+        "leftover_arena_files": [],
+        "stdout": "Checked 8410 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+        "stderr": "",
+        "axioms_json": null
+      },
+      "ram": {
+        "label": "dvr_ram",
+        "export_file": "DVRConductorNoGoingUp.export",
+        "export_mib": 34.38,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 2.256,
+        "rusage": {
+          "maxrss_mib": 46.58,
+          "minflt": 13801,
+          "majflt": 0,
+          "utime_sec": 2.183,
+          "stime_sec": 0.054
+        },
+        "proc_status_peak_mib": {
+          "RssAnon": 44.76,
+          "RssFile": 1.88,
+          "VmData": 90.35,
+          "VmHWM": 47.79,
+          "VmPeak": 213.19,
+          "VmRSS": 47.79,
+          "VmSize": 149.21
+        },
+        "disk_arena_mib": 0.0,
+        "max_visible_arena_files_during_run": 0,
+        "arena_dir_exists_after_exit": false,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 8410 declarations with no errors",
+        "stderr": "NANODA_STATS declars=8410 unique_exprs=629021 disk_arena=false disk_arena_bytes=0 theorem_unfolds=94",
+        "axioms_json": {
+          "declarations_checked": 8410,
+          "disk_arena_bytes": 0,
+          "disk_arena_enabled": false,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 94,
+          "unique_exprs": 629021,
+          "unsafe_permit_all_axioms": false
+        }
+      },
+      "disk": {
+        "label": "dvr_disk",
+        "export_file": "DVRConductorNoGoingUp.export",
+        "export_mib": 34.38,
+        "disk_arena_requested": true,
+        "exit_code": 0,
+        "elapsed_sec": 2.498,
+        "rusage": {
+          "maxrss_mib": 40.01,
+          "minflt": 15654,
+          "majflt": 0,
+          "utime_sec": 2.393,
+          "stime_sec": 0.089
+        },
+        "proc_status_peak_mib": {
+          "RssAnon": 10.91,
+          "RssFile": 1.88,
+          "VmData": 45.63,
+          "VmHWM": 41.05,
+          "VmPeak": 200.47,
+          "VmRSS": 41.05,
+          "VmSize": 140.87
+        },
+        "disk_arena_mib": 32.0,
+        "max_visible_arena_files_during_run": 0,
+        "arena_dir_exists_after_exit": false,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 8410 declarations with no errors",
+        "stderr": "NANODA_STATS declars=8410 unique_exprs=629021 disk_arena=true disk_arena_bytes=33554432 theorem_unfolds=94",
+        "axioms_json": {
+          "declarations_checked": 8410,
+          "disk_arena_bytes": 33554432,
+          "disk_arena_enabled": true,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 94,
+          "unique_exprs": 629021,
+          "unsafe_permit_all_axioms": false
+        }
+      }
+    },
+    "kronecker": {
+      "upstream_unpatched": {
+        "label": "kronecker_upstream_unpatched",
+        "export_file": "KroneckerFpCert.export",
+        "export_mib": 96.98,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 8.239,
+        "rusage": {
+          "maxrss_mib": 112.31,
+          "minflt": 33256,
+          "majflt": 0,
+          "utime_sec": 8.073,
+          "stime_sec": 0.136
+        },
+        "proc_status_peak_mib": {
+          "RssAnon": 111.15,
+          "RssFile": 1.88,
+          "VmData": 154.0,
+          "VmHWM": 114.0,
+          "VmPeak": 267.98,
+          "VmRSS": 114.0,
+          "VmSize": 204.0
+        },
+        "disk_arena_mib": 0.0,
+        "max_visible_arena_files_during_run": 0,
+        "arena_dir_exists_after_exit": false,
+        "leftover_arena_files": [],
+        "stdout": "Checked 20441 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+        "stderr": "",
+        "axioms_json": null
+      },
+      "ram": {
+        "label": "kronecker_ram",
+        "export_file": "KroneckerFpCert.export",
+        "export_mib": 96.98,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 8.982,
+        "rusage": {
+          "maxrss_mib": 112.82,
+          "minflt": 33092,
+          "majflt": 0,
+          "utime_sec": 8.801,
+          "stime_sec": 0.169
+        },
+        "proc_status_peak_mib": {
+          "RssAnon": 111.11,
+          "RssFile": 2.07,
+          "VmData": 153.95,
+          "VmHWM": 114.05,
+          "VmPeak": 268.02,
+          "VmRSS": 114.05,
+          "VmSize": 204.04
+        },
+        "disk_arena_mib": 0.0,
+        "max_visible_arena_files_during_run": 0,
+        "arena_dir_exists_after_exit": false,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 20441 declarations with no errors",
+        "stderr": "NANODA_STATS declars=20441 unique_exprs=1769373 disk_arena=false disk_arena_bytes=0 theorem_unfolds=258",
+        "axioms_json": {
+          "declarations_checked": 20441,
+          "disk_arena_bytes": 0,
+          "disk_arena_enabled": false,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 258,
+          "unique_exprs": 1769373,
+          "unsafe_permit_all_axioms": false
+        }
+      },
+      "disk": {
+        "label": "kronecker_disk",
+        "export_file": "KroneckerFpCert.export",
+        "export_mib": 96.98,
+        "disk_arena_requested": true,
+        "exit_code": 0,
+        "elapsed_sec": 9.51,
+        "rusage": {
+          "maxrss_mib": 106.45,
+          "minflt": 38586,
+          "majflt": 0,
+          "utime_sec": 9.25,
+          "stime_sec": 0.239
+        },
+        "proc_status_peak_mib": {
+          "RssAnon": 17.73,
+          "RssFile": 2.07,
+          "VmData": 54.92,
+          "VmHWM": 106.72,
+          "VmPeak": 265.54,
+          "VmRSS": 106.72,
+          "VmSize": 205.93
+        },
+        "disk_arena_mib": 88.0,
+        "max_visible_arena_files_during_run": 0,
+        "arena_dir_exists_after_exit": false,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 20441 declarations with no errors",
+        "stderr": "NANODA_STATS declars=20441 unique_exprs=1769373 disk_arena=true disk_arena_bytes=92274688 theorem_unfolds=258",
+        "axioms_json": {
+          "declarations_checked": 20441,
+          "disk_arena_bytes": 92274688,
+          "disk_arena_enabled": true,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 258,
+          "unique_exprs": 1769373,
+          "unsafe_permit_all_axioms": false
+        }
+      }
+    },
+    "postrh": {
+      "upstream_unpatched": {
+        "label": "postrh_upstream_unpatched",
+        "export_file": "PostRHAbelianClosure.export",
+        "export_mib": 445.01,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 60.195,
+        "rusage": {
+          "maxrss_mib": 532.16,
+          "minflt": 171891,
+          "majflt": 0,
+          "utime_sec": 59.431,
+          "stime_sec": 0.703
+        },
+        "proc_status_peak_mib": {
+          "RssAnon": 526.86,
+          "RssFile": 2.01,
+          "VmData": 812.48,
+          "VmHWM": 532.16,
+          "VmPeak": 908.56,
+          "VmRSS": 529.71,
+          "VmSize": 844.58
+        },
+        "disk_arena_mib": 0.0,
+        "max_visible_arena_files_during_run": 0,
+        "arena_dir_exists_after_exit": false,
+        "leftover_arena_files": [],
+        "stdout": "Checked 63537 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+        "stderr": "",
+        "axioms_json": null
+      },
+      "ram": {
+        "label": "postrh_ram",
+        "export_file": "PostRHAbelianClosure.export",
+        "export_mib": 445.01,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 65.244,
+        "rusage": {
+          "maxrss_mib": 532.28,
+          "minflt": 171956,
+          "majflt": 0,
+          "utime_sec": 64.539,
+          "stime_sec": 0.651
+        },
+        "proc_status_peak_mib": {
+          "RssAnon": 526.72,
+          "RssFile": 2.07,
+          "VmData": 812.61,
+          "VmHWM": 532.28,
+          "VmPeak": 908.79,
+          "VmRSS": 529.75,
+          "VmSize": 844.8
+        },
+        "disk_arena_mib": 0.0,
+        "max_visible_arena_files_during_run": 0,
+        "arena_dir_exists_after_exit": false,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 63537 declarations with no errors",
+        "stderr": "NANODA_STATS declars=63537 unique_exprs=8233903 disk_arena=false disk_arena_bytes=0 theorem_unfolds=1211",
+        "axioms_json": {
+          "declarations_checked": 63537,
+          "disk_arena_bytes": 0,
+          "disk_arena_enabled": false,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 1211,
+          "unique_exprs": 8233903,
+          "unsafe_permit_all_axioms": false
+        }
+      },
+      "disk": {
+        "label": "postrh_disk",
+        "export_file": "PostRHAbelianClosure.export",
+        "export_mib": 445.01,
+        "disk_arena_requested": true,
+        "exit_code": 0,
+        "elapsed_sec": 71.868,
+        "rusage": {
+          "maxrss_mib": 443.44,
+          "minflt": 208705,
+          "majflt": 0,
+          "utime_sec": 70.738,
+          "stime_sec": 1.077
+        },
+        "proc_status_peak_mib": {
+          "RssAnon": 61.86,
+          "RssFile": 2.07,
+          "VmData": 102.81,
+          "VmHWM": 444.08,
+          "VmPeak": 582.83,
+          "VmRSS": 444.08,
+          "VmSize": 536.35
+        },
+        "disk_arena_mib": 384.0,
+        "max_visible_arena_files_during_run": 0,
+        "arena_dir_exists_after_exit": false,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 63537 declarations with no errors",
+        "stderr": "NANODA_STATS declars=63537 unique_exprs=8233903 disk_arena=true disk_arena_bytes=402653184 theorem_unfolds=1211",
+        "axioms_json": {
+          "declarations_checked": 63537,
+          "disk_arena_bytes": 402653184,
+          "disk_arena_enabled": true,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 1211,
+          "unique_exprs": 8233903,
+          "unsafe_permit_all_axioms": false
+        }
+      }
+    }
+  },
+  "policy_controls": {
+    "ram_permitted": {
+      "label": "policy_ram_permitted_sorryAx",
+      "export_file": "schema_valid_sorryAx.export",
+      "export_mib": 0.0,
+      "disk_arena_requested": false,
+      "exit_code": 0,
+      "elapsed_sec": 0.022,
+      "rusage": {
+        "maxrss_mib": 16.35,
+        "minflt": 108,
+        "majflt": 0,
+        "utime_sec": 0.002,
+        "stime_sec": 0.001
+      },
+      "proc_status_peak_mib": {
+        "RssAnon": 0.13,
+        "RssFile": 1.45,
+        "VmData": 0.1,
+        "VmHWM": 1.64,
+        "VmPeak": 4.02,
+        "VmRSS": 1.64,
+        "VmSize": 3.96
+      },
+      "disk_arena_mib": 0.0,
+      "max_visible_arena_files_during_run": 0,
+      "arena_dir_exists_after_exit": false,
+      "leftover_arena_files": [],
+      "stdout": "Exported axioms: [\"sorryAx\"]\nChecked 1 declarations with no errors",
+      "stderr": "NANODA_STATS declars=1 unique_exprs=1 disk_arena=false disk_arena_bytes=0 theorem_unfolds=0",
+      "axioms_json": {
+        "declarations_checked": 1,
+        "disk_arena_bytes": 0,
+        "disk_arena_enabled": false,
+        "exported_axiom_components": [
+          [
+            {
+              "str": "sorryAx"
+            }
+          ]
+        ],
+        "exported_axioms": [
+          "sorryAx"
+        ],
+        "nanoda_version": "0.4.32",
+        "permitted_axioms": [
+          "sorryAx"
+        ],
+        "pretty_printer_errors": 0,
+        "skipped_axioms": [],
+        "theorem_unfolds": 0,
+        "unique_exprs": 1,
+        "unsafe_permit_all_axioms": false
+      }
+    },
+    "ram_forbidden": {
+      "label": "policy_ram_forbidden_sorryAx",
+      "export_file": "schema_valid_sorryAx.export",
+      "export_mib": 0.0,
+      "disk_arena_requested": false,
+      "exit_code": 1,
+      "elapsed_sec": 0.021,
+      "rusage": {
+        "maxrss_mib": 16.35,
+        "minflt": 101,
+        "majflt": 0,
+        "utime_sec": 0.0,
+        "stime_sec": 0.001
+      },
+      "proc_status_peak_mib": {
+        "RssAnon": 0.13,
+        "RssFile": 1.25,
+        "VmData": 0.1,
+        "VmHWM": 1.44,
+        "VmPeak": 4.02,
+        "VmRSS": 1.44,
+        "VmSize": 4.02
+      },
+      "disk_arena_mib": 0.0,
+      "max_visible_arena_files_during_run": 0,
+      "arena_dir_exists_after_exit": false,
+      "leftover_arena_files": [],
+      "stdout": "",
+      "stderr": "Error: export file declares unpermitted axiom \"sorryAx\"\n\nrun with `-h` or `--help` for help",
+      "axioms_json": null
+    },
+    "disk_permitted": {
+      "label": "policy_disk_permitted_sorryAx",
+      "export_file": "schema_valid_sorryAx.export",
+      "export_mib": 0.0,
+      "disk_arena_requested": true,
+      "exit_code": 0,
+      "elapsed_sec": 0.021,
+      "rusage": {
+        "maxrss_mib": 16.35,
+        "minflt": 112,
+        "majflt": 0,
+        "utime_sec": 0.001,
+        "stime_sec": 0.002
+      },
+      "proc_status_peak_mib": {
+        "RssAnon": 0.09,
+        "RssFile": 0.79,
+        "VmData": 0.15,
+        "VmHWM": 0.94,
+        "VmPeak": 4.02,
+        "VmRSS": 0.94,
+        "VmSize": 4.02
+      },
+      "disk_arena_mib": 9.0,
+      "max_visible_arena_files_during_run": 0,
+      "arena_dir_exists_after_exit": false,
+      "leftover_arena_files": [],
+      "stdout": "Exported axioms: [\"sorryAx\"]\nChecked 1 declarations with no errors",
+      "stderr": "NANODA_STATS declars=1 unique_exprs=1 disk_arena=true disk_arena_bytes=9437184 theorem_unfolds=0",
+      "axioms_json": {
+        "declarations_checked": 1,
+        "disk_arena_bytes": 9437184,
+        "disk_arena_enabled": true,
+        "exported_axiom_components": [
+          [
+            {
+              "str": "sorryAx"
+            }
+          ]
+        ],
+        "exported_axioms": [
+          "sorryAx"
+        ],
+        "nanoda_version": "0.4.32",
+        "permitted_axioms": [
+          "sorryAx"
+        ],
+        "pretty_printer_errors": 0,
+        "skipped_axioms": [],
+        "theorem_unfolds": 0,
+        "unique_exprs": 1,
+        "unsafe_permit_all_axioms": false
+      }
+    },
+    "disk_forbidden": {
+      "label": "policy_disk_forbidden_sorryAx",
+      "export_file": "schema_valid_sorryAx.export",
+      "export_mib": 0.0,
+      "disk_arena_requested": true,
+      "exit_code": 1,
+      "elapsed_sec": 0.021,
+      "rusage": {
+        "maxrss_mib": 16.35,
+        "minflt": 102,
+        "majflt": 0,
+        "utime_sec": 0.0,
+        "stime_sec": 0.002
+      },
+      "proc_status_peak_mib": {
+        "RssAnon": 0.09,
+        "RssFile": 0.84,
+        "VmData": 0.13,
+        "VmHWM": 1.0,
+        "VmPeak": 4.02,
+        "VmRSS": 1.0,
+        "VmSize": 4.02
+      },
+      "disk_arena_mib": 0.0,
+      "max_visible_arena_files_during_run": 0,
+      "arena_dir_exists_after_exit": false,
+      "leftover_arena_files": [],
+      "stdout": "",
+      "stderr": "Error: export file declares unpermitted axiom \"sorryAx\"\n\nrun with `-h` or `--help` for help",
+      "axioms_json": null
+    }
+  }
+}

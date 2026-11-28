@@ -1,0 +1,550 @@
+From d0c3d3b98ad5c76fec6353d51c0b66872ecea4bd Mon Sep 17 00:00:00 2001
+From: Robert Kadlec <kadlecr@mail.muni.cz>
+Date: Sat, 28 Nov 2026 10:37:15 +0100
+Subject: [PATCH 1/3] Add file-backed mmap ExprStore arena with private storage
+ boundary
+
+Introduces `crate::disk_expr::{Disk, ExprStore}` as an optional file-backed
+`mmap` expression interning backend behind `LeanDag::exprs`:
+- Windows: `create_new(true)` + `share_mode(0)` denies external access.
+- Unix/POSIX: exclusive `0700` directory, `0600` `O_CREAT|O_EXCL` backing
+  files immediately unlinked after `mmap` while open descriptors keep the
+  inodes alive.
+- Propagates I/O and 31-bit index-limit errors via `try_insert_full` in
+  `Parser::go1` and removes created backing files cleanly on `Drop`.
+---
+ Cargo.lock       |  10 ++
+ Cargo.toml       |   1 +
+ src/disk_expr.rs | 318 +++++++++++++++++++++++++++++++++++++++++++++++
+ src/lib.rs       |   1 +
+ src/parser.rs    |  28 ++---
+ src/util.rs      |   4 +-
+ 6 files changed, 346 insertions(+), 16 deletions(-)
+ create mode 100644 src/disk_expr.rs
+
+diff --git a/Cargo.lock b/Cargo.lock
+index f9946c3..c607896 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -86,11 +86,21 @@ version = "2.7.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f52b00d39961fc5b2736ea853c9cc86238e165017a493d1d5c8eac6bdc4cc273"
+ 
++[[package]]
++name = "memmap2"
++version = "0.9.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "744133e4a0e0a658e1374cf3bf8e415c4052a15a111acd372764c55b4177d490"
++dependencies = [
++ "libc",
++]
++
+ [[package]]
+ name = "nanoda_lib"
+ version = "0.4.32"
+ dependencies = [
+  "indexmap",
++ "memmap2",
+  "num-bigint",
+  "num-integer",
+  "num-traits",
+diff --git a/Cargo.toml b/Cargo.toml
+index af528d8..db8dba9 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -22,6 +22,7 @@ rand = "0.10.2"
+ num-bigint = { version = "0.5.1", features = ["rand_0_10", "serde"] }
+ 
+ [dependencies]
++memmap2 = "=0.9.9"
+ indexmap = "2.13.0"
+ rustc-hash = "1.1.0"
+ num-bigint = { version = "0.5.1", features = ["serde"] }
+diff --git a/src/disk_expr.rs b/src/disk_expr.rs
+new file mode 100644
+index 0000000..1bb515f
+--- /dev/null
++++ b/src/disk_expr.rs
+@@ -0,0 +1,318 @@
++//! File-backed interning for the permanent expression DAG.
++//!
++//! Identical expressions receive one 31-bit index. A hash match always invokes
++//! full `Expr` structural equality.
++//!
++//! Storage-integrity boundary:
++//! - On Windows, each backing file is created exclusively (`create_new(true)`)
++//!   with `share_mode(0)` so external processes cannot open or truncate it
++//!   while mapped.
++//! - On Unix/POSIX, the arena directory is created exclusively with mode `0700`,
++//!   every backing file is created exclusively (`O_CREAT | O_EXCL`) with mode
++//!   `0600`, and each backing file is unlinked from the filesystem namespace
++//!   immediately after `mmap` succeeds while the open `File` descriptor keeps
++//!   the inode alive for the lifetime of the mapping.
++//! - `Drop` unmaps and closes all handles before removing created backing files
++//!   and the empty arena directory (never recursive deletion).
++
++use crate::expr::Expr;
++use crate::util::{new_unique_index_set, UniqueIndexSet};
++use memmap2::{MmapMut, MmapOptions};
++use std::fs::{File, OpenOptions};
++use std::io;
++use std::marker::PhantomData;
++use std::path::{Path, PathBuf};
++
++/// Maximum number of expressions addressable by nanoda's 31-bit `ExprPtr`.
++pub const MAX_DISK_EXPRS: usize = 1 << 31;
++
++#[derive(Debug)]
++struct Region {
++    map: MmapMut,
++    _file: File,
++    path: PathBuf,
++    len_bytes: u64,
++    unlinked: bool,
++}
++
++impl Region {
++    fn create(path: &Path, n: usize) -> io::Result<Self> {
++        let len_bytes = u64::try_from(n)
++            .map_err(|_| io::Error::new(io::ErrorKind::InvalidInput, "arena region size overflow"))?;
++        let mut opts = OpenOptions::new();
++        opts.create_new(true).read(true).write(true);
++        #[cfg(windows)]
++        {
++            use std::os::windows::fs::OpenOptionsExt;
++            opts.share_mode(0);
++        }
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::OpenOptionsExt;
++            opts.mode(0o600);
++        }
++        let file = opts.open(path)?;
++        if let Err(e) = file.set_len(len_bytes) {
++            drop(file);
++            let _ = std::fs::remove_file(path);
++            return Err(e);
++        }
++        // SAFETY: `file` was exclusively created, sized to `n` bytes, and stays open
++        // for the entire lifetime of `map`. On Windows `share_mode(0)` denies external
++        // access; on Unix the path is unlinked immediately below so no external opener
++        // can obtain a descriptor to mutate or truncate the backing inode.
++        let map = match unsafe { MmapOptions::new().len(n).map_mut(&file) } {
++            Ok(m) => m,
++            Err(e) => {
++                drop(file);
++                let _ = std::fs::remove_file(path);
++                return Err(e);
++            }
++        };
++        #[cfg(unix)]
++        let unlinked = {
++            std::fs::remove_file(path)?;
++            true
++        };
++        #[cfg(not(unix))]
++        let unlinked = false;
++
++        Ok(Self { map, _file: file, path: path.to_path_buf(), len_bytes, unlinked })
++    }
++}
++
++const BITS: usize = 18;
++const NODES: usize = 1 << BITS;
++
++#[derive(Debug)]
++struct DiskBacking {
++    dir: PathBuf,
++    files: Vec<Region>,
++    table: Option<Region>,
++}
++
++impl Drop for DiskBacking {
++    fn drop(&mut self) {
++        let mut paths_to_remove: Vec<PathBuf> = Vec::new();
++        if let Some(table) = self.table.take() {
++            if !table.unlinked {
++                paths_to_remove.push(table.path.clone());
++            }
++            drop(table);
++        }
++        for region in self.files.drain(..) {
++            if !region.unlinked {
++                paths_to_remove.push(region.path.clone());
++            }
++            drop(region);
++        }
++        for p in paths_to_remove {
++            let _ = std::fs::remove_file(p);
++        }
++        let _ = std::fs::remove_dir(&self.dir);
++    }
++}
++
++#[derive(Debug)]
++pub struct Disk<'a> {
++    backing: DiskBacking,
++    slots: usize,
++    len: usize,
++    phantom: PhantomData<Expr<'a>>,
++}
++
++impl<'a> Disk<'a> {
++    pub fn new(dir: &Path) -> io::Result<Self> {
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::DirBuilderExt;
++            std::fs::DirBuilder::new().mode(0o700).create(dir)?;
++        }
++        #[cfg(not(unix))]
++        {
++            std::fs::create_dir(dir)?;
++        }
++        let slots = 1usize << 17;
++        let table_path = dir.join(format!("hash-{slots}"));
++        let table = match Region::create(&table_path, slots * 8) {
++            Ok(t) => t,
++            Err(e) => {
++                let _ = std::fs::remove_dir(dir);
++                return Err(e);
++            }
++        };
++        Ok(Self {
++            backing: DiskBacking { dir: dir.to_path_buf(), files: Vec::new(), table: Some(table) },
++            slots,
++            len: 0,
++            phantom: PhantomData,
++        })
++    }
++
++    pub fn mapped_bytes(&self) -> u64 {
++        let table_bytes = self.backing.table.as_ref().map_or(0, |t| t.len_bytes);
++        let slab_bytes: u64 = self.backing.files.iter().map(|r| r.len_bytes).sum();
++        table_bytes.saturating_add(slab_bytes)
++    }
++
++    fn at(&self, i: usize) -> Option<&Expr<'a>> {
++        if i >= self.len {
++            return None;
++        }
++        let p = self.backing.files[i >> BITS].map.as_ptr().cast::<Expr<'a>>();
++        // SAFETY: `mmap` page-aligns each slab (`align_of::<Expr>() <= 4096`), and
++        // every index `< self.len` was initialized via `ptr::write` before `len` advanced.
++        Some(unsafe { &*p.add(i & (NODES - 1)) })
++    }
++
++    fn slot_read(&self, k: usize) -> u64 {
++        let table = self.backing.table.as_ref().expect("disk arena hash table missing");
++        // SAFETY: `table` has `self.slots` aligned `u64` entries and `k < self.slots`.
++        unsafe { *table.map.as_ptr().cast::<u64>().add(k) }
++    }
++
++    fn slot_write(&mut self, k: usize, v: u64) {
++        let table = self.backing.table.as_mut().expect("disk arena hash table missing");
++        // SAFETY: `table` has `self.slots` aligned `u64` entries and `k < self.slots`.
++        unsafe { table.map.as_mut_ptr().cast::<u64>().add(k).write(v) }
++    }
++
++    fn entry(h: u64, i: usize) -> u64 {
++        (h & 0xffff_ffff_0000_0000) | (i + 1) as u64
++    }
++
++    fn locate(&self, e: &Expr<'a>) -> Result<usize, usize> {
++        let h = e.get_hash();
++        let mut k = h as usize & (self.slots - 1);
++        loop {
++            let slot = self.slot_read(k);
++            if slot == 0 {
++                return Err(k);
++            }
++            let i = (slot as u32 as usize) - 1;
++            if (slot >> 32) == (h >> 32) && self.at(i).expect("corrupt arena index") == e {
++                return Ok(i);
++            }
++            k = (k + 1) & (self.slots - 1);
++        }
++    }
++
++    fn grow(&mut self) -> io::Result<()> {
++        let old = self.slots;
++        let n = old
++            .checked_mul(2)
++            .ok_or_else(|| io::Error::new(io::ErrorKind::OutOfMemory, "disk arena hash table slot overflow"))?;
++        let n_bytes = n
++            .checked_mul(8)
++            .ok_or_else(|| io::Error::new(io::ErrorKind::OutOfMemory, "disk arena hash table byte overflow"))?;
++        let replacement = Region::create(&self.backing.dir.join(format!("hash-{n}")), n_bytes)?;
++        let prev = self.backing.table.replace(replacement);
++        self.slots = n;
++        for i in 0..self.len {
++            let h = self.at(i).expect("corrupt arena index").get_hash();
++            let mut k = h as usize & (n - 1);
++            while self.slot_read(k) != 0 {
++                k = (k + 1) & (n - 1);
++            }
++            self.slot_write(k, Self::entry(h, i));
++        }
++        if let Some(old_region) = prev {
++            let old_path = old_region.path.clone();
++            let was_unlinked = old_region.unlinked;
++            drop(old_region);
++            if !was_unlinked {
++                let _ = std::fs::remove_file(old_path);
++            }
++        }
++        Ok(())
++    }
++
++    pub fn try_insert(&mut self, e: Expr<'a>) -> io::Result<(usize, bool)> {
++        if self.len.saturating_mul(10) >= self.slots.saturating_mul(7) {
++            self.grow()?;
++        }
++        match self.locate(&e) {
++            Ok(i) => Ok((i, false)),
++            Err(k) => {
++                let i = self.len;
++                if i >= MAX_DISK_EXPRS {
++                    return Err(io::Error::new(
++                        io::ErrorKind::Other,
++                        format!("file-backed expression arena exceeded 31-bit limit ({MAX_DISK_EXPRS})"),
++                    ));
++                }
++                if (i & (NODES - 1)) == 0 {
++                    let slab_bytes = NODES
++                        .checked_mul(std::mem::size_of::<Expr<'a>>())
++                        .ok_or_else(|| io::Error::new(io::ErrorKind::OutOfMemory, "slab byte size overflow"))?;
++                    let name = self.backing.dir.join(format!("expr-{}", self.backing.files.len()));
++                    self.backing.files.push(Region::create(&name, slab_bytes)?);
++                }
++                let p = self.backing.files[i >> BITS].map.as_mut_ptr().cast::<Expr<'a>>();
++                // SAFETY: slab holds `NODES` aligned `Expr` slots; index `i & (NODES-1)` is in bounds.
++                unsafe { p.add(i & (NODES - 1)).write(e) };
++                self.len += 1;
++                self.slot_write(k, Self::entry(e.get_hash(), i));
++                Ok((i, true))
++            }
++        }
++    }
++}
++
++#[derive(Debug)]
++pub enum ExprStore<'a> {
++    Mem(UniqueIndexSet<Expr<'a>>),
++    File(Box<Disk<'a>>),
++}
++
++impl<'a> ExprStore<'a> {
++    pub(crate) fn memory() -> Self {
++        Self::Mem(new_unique_index_set())
++    }
++
++    pub fn is_file_backed(&self) -> bool {
++        matches!(self, Self::File(_))
++    }
++
++    pub fn mapped_bytes(&self) -> u64 {
++        match self {
++            Self::Mem(_) => 0,
++            Self::File(d) => d.mapped_bytes(),
++        }
++    }
++
++    pub fn len(&self) -> usize {
++        match self {
++            Self::Mem(m) => m.len(),
++            Self::File(d) => d.len,
++        }
++    }
++
++    pub fn get_index(&self, i: usize) -> Option<&Expr<'a>> {
++        match self {
++            Self::Mem(m) => m.get_index(i),
++            Self::File(d) => d.at(i),
++        }
++    }
++
++    pub fn get_index_of(&self, x: &Expr<'a>) -> Option<usize> {
++        match self {
++            Self::Mem(m) => m.get_index_of(x),
++            Self::File(d) => d.locate(x).ok(),
++        }
++    }
++
++    pub fn try_insert_full(&mut self, x: Expr<'a>) -> io::Result<(usize, bool)> {
++        match self {
++            Self::Mem(m) => Ok(m.insert_full(x)),
++            Self::File(d) => d.try_insert(x),
++        }
++    }
++
++    pub fn insert_full(&mut self, x: Expr<'a>) -> (usize, bool) {
++        match self {
++            Self::Mem(m) => m.insert_full(x),
++            Self::File(d) => d.try_insert(x).expect("extend file-backed expression arena"),
++        }
++    }
++}
+diff --git a/src/lib.rs b/src/lib.rs
+index b981f15..3f809d1 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -17,5 +17,6 @@ pub mod quot;
+ pub mod tc;
+ #[cfg(test)]
+ mod tests;
++pub mod disk_expr;
+ pub mod unique_hasher;
+ pub mod util;
+diff --git a/src/parser.rs b/src/parser.rs
+index 7fef4c4..073204a 100644
+--- a/src/parser.rs
++++ b/src/parser.rs
+@@ -642,7 +642,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                 let num_ptr = BigUintPtr::from(DagMarker::ExportFile, self.dag.bignums.as_mut().unwrap().insert_full(big_uint).0);
+                 let insert_result = {
+                     let hash = hash64!(crate::expr::NAT_LIT_HASH, num_ptr);
+-                    self.dag.exprs.insert_full(Expr::NatLit { ptr: num_ptr, hash })
++                    self.dag.exprs.try_insert_full(Expr::NatLit { ptr: num_ptr, hash })?
+                 };
+                 if !self.config.nat_extension {
+                     return Err(Box::<dyn Error>::from(
+@@ -664,7 +664,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                 );
+                 let insert_result = {
+                     let hash = hash64!(crate::expr::STRING_LIT_HASH, string_ptr);
+-                    self.dag.exprs.insert_full(Expr::StringLit { ptr: string_ptr, hash })
++                    self.dag.exprs.try_insert_full(Expr::StringLit { ptr: string_ptr, hash })?
+                 };
+                 assigned_idx.unwrap().assert_ie(insert_result);
+             }
+@@ -706,7 +706,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                 let level = self.get_level_ptr(level);
+                 let insert_result = {
+                     let hash = hash64!(crate::expr::SORT_HASH, level);
+-                    self.dag.exprs.insert_full(Expr::Sort { level, hash })
++                    self.dag.exprs.try_insert_full(Expr::Sort { level, hash })?
+                 };
+                 assigned_idx.unwrap().assert_ie(insert_result);
+             }
+@@ -718,7 +718,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                 let levels = self.get_levels_ptr(&levels);
+                 let insert_result = {
+                     let hash = hash64!(crate::expr::CONST_HASH, name, levels);
+-                    self.dag.exprs.insert_full(Expr::Const { name, levels, hash })
++                    self.dag.exprs.try_insert_full(Expr::Const { name, levels, hash })?
+                 };
+                 assigned_idx.unwrap().assert_ie(insert_result);
+             }
+@@ -729,14 +729,14 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                     let hash = hash64!(crate::expr::APP_HASH, fun, arg);
+                     let num_bvars = self.num_loose_bvars(fun).max(self.num_loose_bvars(arg));
+                     let locals = self.has_fvars(fun) || self.has_fvars(arg);
+-                    self.dag.exprs.insert_full(Expr::App { fun, arg, num_loose_bvars: num_bvars, has_fvars: locals, hash })
++                    self.dag.exprs.try_insert_full(Expr::App { fun, arg, num_loose_bvars: num_bvars, has_fvars: locals, hash })?
+                 };
+                 assigned_idx.unwrap().assert_ie(insert_result);
+             }
+             ExprBVar(dbj_idx) => {
+                 let insert_result = {
+                     let hash = hash64!(crate::expr::VAR_HASH, dbj_idx);
+-                    self.dag.exprs.insert_full(Expr::Var { dbj_idx, hash })
++                    self.dag.exprs.try_insert_full(Expr::Var { dbj_idx, hash })?
+                 };
+                 assigned_idx.unwrap().assert_ie(insert_result);
+             }
+@@ -748,7 +748,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                     let hash = hash64!(crate::expr::LAMBDA_HASH, binder_name, binder_info, binder_type, body);
+                     let num_bvars = self.num_loose_bvars(binder_type).max(self.num_loose_bvars(body).saturating_sub(1));
+                     let locals = self.has_fvars(binder_type) || self.has_fvars(body);
+-                    self.dag.exprs.insert_full(Expr::Lambda {
++                    self.dag.exprs.try_insert_full(Expr::Lambda {
+                         binder_name,
+                         binder_style: binder_info,
+                         binder_type,
+@@ -756,7 +756,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                         num_loose_bvars: num_bvars,
+                         has_fvars: locals,
+                         hash,
+-                    })
++                    })?
+                 };
+                 assigned_idx.unwrap().assert_ie(insert_result);
+             }
+@@ -768,7 +768,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                     let hash = hash64!(crate::expr::PI_HASH, binder_name, binder_info, binder_type, body);
+                     let num_bvars = self.num_loose_bvars(binder_type).max(self.num_loose_bvars(body).saturating_sub(1));
+                     let locals = self.has_fvars(binder_type) || self.has_fvars(body);
+-                    self.dag.exprs.insert_full(Expr::Pi {
++                    self.dag.exprs.try_insert_full(Expr::Pi {
+                         binder_name,
+                         binder_style: binder_info,
+                         binder_type,
+@@ -776,7 +776,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                         num_loose_bvars: num_bvars,
+                         has_fvars: locals,
+                         hash,
+-                    })
++                    })?
+                 };
+                 assigned_idx.unwrap().assert_ie(insert_result);
+             }
+@@ -791,7 +791,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                         .num_loose_bvars(binder_type)
+                         .max(self.num_loose_bvars(val).max(self.num_loose_bvars(body).saturating_sub(1)));
+                     let locals = self.has_fvars(binder_type) || self.has_fvars(val) || self.has_fvars(body);
+-                    self.dag.exprs.insert_full(Expr::Let {
++                    self.dag.exprs.try_insert_full(Expr::Let {
+                         binder_name,
+                         binder_type,
+                         val,
+@@ -800,7 +800,7 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                         has_fvars: locals,
+                         hash,
+                         nondep
+-                    })
++                    })?
+                 };
+                 assigned_idx.unwrap().assert_ie(insert_result);
+             }
+@@ -811,14 +811,14 @@ impl<'a, R: BufRead> Parser<'a, R> {
+                     let hash = hash64!(crate::expr::PROJ_HASH, ty_name, idx, structure);
+                     let num_bvars = self.num_loose_bvars(structure);
+                     let locals = self.has_fvars(structure);
+-                    self.dag.exprs.insert_full(Expr::Proj {
++                    self.dag.exprs.try_insert_full(Expr::Proj {
+                         ty_name,
+                         idx,
+                         structure,
+                         num_loose_bvars: num_bvars,
+                         has_fvars: locals,
+                         hash,
+-                    })
++                    })?
+                 };
+                 assigned_idx.unwrap().assert_ie(insert_result);
+             }
+diff --git a/src/util.rs b/src/util.rs
+index cdb8cc7..b153acf 100644
+--- a/src/util.rs
++++ b/src/util.rs
+@@ -685,7 +685,7 @@ impl<'t, 'p: 't> TcCtx<'t, 'p> {
+ pub struct LeanDag<'a> {
+     pub names: UniqueIndexSet<Name<'a>>,
+     pub levels: UniqueIndexSet<Level<'a>>,
+-    pub exprs: UniqueIndexSet<Expr<'a>>,
++    pub exprs: crate::disk_expr::ExprStore<'a>,
+     pub uparams: FxIndexSet<Arc<[LevelPtr<'a>]>>,
+     pub strings: FxIndexSet<CowStr<'a>>,
+     pub bignums: Option<FxIndexSet<BigUint>>,
+@@ -702,7 +702,7 @@ impl<'a> LeanDag<'a> {
+         let mut out = Self {
+             names: new_unique_index_set(),
+             levels: new_unique_index_set(),
+-            exprs: new_unique_index_set(),
++            exprs: crate::disk_expr::ExprStore::memory(),
+             uparams: new_fx_index_set(),
+             strings: new_fx_index_set(),
+             bignums: if config.nat_extension { Some(new_fx_index_set()) } else { None },
+-- 
+2.50.1.windows.1
+

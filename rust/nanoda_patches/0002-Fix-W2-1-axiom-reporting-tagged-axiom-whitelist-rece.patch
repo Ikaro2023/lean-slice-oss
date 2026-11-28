@@ -1,0 +1,512 @@
+From 1aaeae14eff895653f5e677e37a11dd25c92b11c Mon Sep 17 00:00:00 2001
+From: Robert Kadlec <kadlecr@mail.muni.cz>
+Date: Sat, 28 Nov 2026 10:37:38 +0100
+Subject: [PATCH 2/3] Fix W2-1 axiom reporting, tagged axiom
+ whitelist/receipts, and flushed atomic output
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Removes the spurious `Unable to print axioms` pretty-printer error when
+  `print_axioms: true` and `pp_to_stdout: false` with no `pp_output_path`.
+- Switches `PpDestination::write_line` to `write_all` and flushes before
+  returning `pp_errs`.
+- Compares `permitted_axioms` against exact Lean `Name::Str` component
+  sequences (defeating single-component `«Quot.sound»` collisions) and
+  serializes `exported_axiom_components` alongside `exported_axioms`.
+- Adds optional `axioms_json_path` written atomically with input/output
+  anti-aliasing checks.
+- Adds 3 unit regression tests covering no-pp, flushed file-pp, and
+  single-component dotted-name spoofing rejection.
+---
+ src/main.rs                 |  78 +++++++++++++++++++++-
+ src/parser.rs               |  39 ++++++++++-
+ src/pretty_printer.rs       |  11 ++--
+ src/tests/pretty_printer.rs | 125 ++++++++++++++++++++++++++++++++++++
+ src/tests/util.rs           |   1 +
+ src/util.rs                 | 109 +++++++++++++++++++++++++++++--
+ 6 files changed, 350 insertions(+), 13 deletions(-)
+
+diff --git a/src/main.rs b/src/main.rs
+index e4e0e78..23615fd 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -18,16 +18,92 @@ fn main() -> Result<(), MainError> {
+     Ok(())
+ }
+ 
++fn paths_may_alias(a: &Path, b: &Path) -> bool {
++    if a == b {
++        return true;
++    }
++    match (std::fs::canonicalize(a), std::fs::canonicalize(b)) {
++        (Ok(ca), Ok(cb)) => ca == cb,
++        _ => false,
++    }
++}
++
++fn validate_axioms_json_path(out_path: &Path, config_path: &Path, cfg: &Config) -> Result<(), Box<dyn Error>> {
++    if out_path.is_dir() {
++        return Err(Box::from(format!("axioms_json_path points to a directory: {:?}", out_path)));
++    }
++    if paths_may_alias(out_path, config_path) {
++        return Err(Box::from("axioms_json_path must not alias the configuration file"));
++    }
++    if let Some(exp) = cfg.export_file_path.as_ref() {
++        if paths_may_alias(out_path, exp) {
++            return Err(Box::from("axioms_json_path must not alias export_file_path"));
++        }
++    }
++    if let Some(pp) = cfg.pp_output_path.as_ref() {
++        if paths_may_alias(out_path, pp) {
++            return Err(Box::from("axioms_json_path must not alias pp_output_path"));
++        }
++    }
++    Ok(())
++}
++
++fn write_json_atomic(out_path: &Path, payload: &serde_json::Value) -> Result<(), Box<dyn Error>> {
++    use std::io::Write;
++    let parent = out_path.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or_else(|| Path::new("."));
++    let stem = out_path.file_name().and_then(|s| s.to_str()).unwrap_or("axioms");
++    let nanos = std::time::SystemTime::now()
++        .duration_since(std::time::UNIX_EPOCH)
++        .map(|d| d.as_nanos())
++        .unwrap_or(0);
++    let tmp_path = parent.join(format!(".{stem}.tmp.{}.{nanos}", std::process::id()));
++    let mut f = std::fs::OpenOptions::new().create_new(true).write(true).open(&tmp_path)?;
++    let serialized = serde_json::to_string_pretty(payload)?;
++    if let Err(e) = f.write_all(serialized.as_bytes()).and_then(|_| f.write_all(b"\n")).and_then(|_| f.sync_all()) {
++        drop(f);
++        let _ = std::fs::remove_file(&tmp_path);
++        return Err(Box::from(e));
++    }
++    drop(f);
++    if let Err(e) = std::fs::rename(&tmp_path, out_path) {
++        let _ = std::fs::remove_file(&tmp_path);
++        return Err(Box::from(e));
++    }
++    Ok(())
++}
++
+ // Returns an optional success message.
+ fn use_config(config_path: &Path) -> Result<Option<String>, Box<dyn Error>> {
+     let cfg = Config::try_from(config_path)?;
++    if let Some(json_path) = cfg.axioms_json_path.as_ref() {
++        validate_axioms_json_path(json_path, config_path, &cfg)?;
++    }
+     // Make sure the target pretty printer destination is accessible before doing any real work.
+     let mut pp_destination = cfg.get_pp_destination()?;
+     let (export_file, skipped_axioms) = cfg.to_export_file()?;
+     // Check the environment
+     export_file.check_all_declars();
+-    // Pretty print as necessary
++    // Pretty print and flush before building receipts
+     let pp_errs = export_file.pp_selected_declars(pp_destination.as_mut());
++    let exported_axioms = export_file.exported_axiom_names();
++    let exported_axiom_components = export_file.exported_axiom_components();
++    if export_file.config.print_axioms && pp_destination.is_none() {
++        println!("Exported axioms: {:?}", exported_axioms);
++    }
++    if let Some(json_path) = export_file.config.axioms_json_path.as_ref() {
++        let payload = serde_json::json!({
++            "nanoda_version": env!("CARGO_PKG_VERSION"),
++            "declarations_checked": export_file.declars.len(),
++            "unique_exprs": export_file.unique_expr_count(),
++            "exported_axioms": exported_axioms,
++            "exported_axiom_components": exported_axiom_components,
++            "skipped_axioms": skipped_axioms,
++            "permitted_axioms": export_file.config.permitted_axioms,
++            "unsafe_permit_all_axioms": export_file.config.unsafe_permit_all_axioms,
++            "pretty_printer_errors": pp_errs.len(),
++        });
++        write_json_atomic(json_path, &payload)?;
++    }
+     if export_file.config.print_success_message {
+         if pp_errs.is_empty() {
+             if skipped_axioms.is_empty() {
+diff --git a/src/parser.rs b/src/parser.rs
+index 073204a..c1a7097 100644
+--- a/src/parser.rs
++++ b/src/parser.rs
+@@ -466,9 +466,44 @@ impl<'a, R: BufRead> Parser<'a, R> {
+         }
+     }
+     
++    fn name_matches_permitted_str(&self, n: NamePtr<'a>, permitted: &str) -> bool {
++        if permitted.is_empty() {
++            return false;
++        }
++        let expected: Vec<&str> = permitted.split('.').collect();
++        if expected.iter().any(|seg| seg.is_empty()) {
++            return false;
++        }
++        let mut actual_rev: Vec<&str> = Vec::new();
++        let mut cur = n;
++        loop {
++            match self.dag.names.get_index(cur.idx()).copied().expect("invalid NamePtr") {
++                Name::Anon => break,
++                Name::Str(pfx, sfx, _) => {
++                    let s = self.dag.strings.get_index(sfx.idx()).expect("invalid StringPtr").as_ref();
++                    if s.is_empty() || s.contains('.') {
++                        return false;
++                    }
++                    actual_rev.push(s);
++                    cur = pfx;
++                }
++                Name::Num(_, _, _) => return false,
++            }
++        }
++        if actual_rev.len() != expected.len() {
++            return false;
++        }
++        actual_rev.iter().rev().copied().eq(expected.into_iter())
++    }
++
+     fn axiom_permitted(&self, n: NamePtr<'a>) -> bool {
+-        self.config.unsafe_permit_all_axioms ||
+-            self.config.permitted_axioms.as_ref().map(|v| v.contains(&self.name_to_string(n))).unwrap_or(false)
++        self.config.unsafe_permit_all_axioms
++            || self
++                .config
++                .permitted_axioms
++                .as_ref()
++                .map(|v| v.iter().any(|p| self.name_matches_permitted_str(n, p)))
++                .unwrap_or(false)
+     }
+ 
+     fn num_loose_bvars(&self, e: ExprPtr<'a>) -> u16 {
+diff --git a/src/pretty_printer.rs b/src/pretty_printer.rs
+index 0d8f604..d66810f 100644
+--- a/src/pretty_printer.rs
++++ b/src/pretty_printer.rs
+@@ -368,7 +368,10 @@ impl<'p> ExportFile<'p> {
+                 }
+                 for (ss, pp_declar) in pp_declars {
+                     if let Some(s) = ctx.with_pp(|pp| pp.pp_declar(pp_declar)) {
+-                        if let Err(e) = pp_destination.write_line(s, self.config.pp_options.declar_sep.as_ref().map(|x| x.as_str()).unwrap_or("\n\n")) {
++                        if let Err(e) = pp_destination.write_line(
++                            s,
++                            self.config.pp_options.declar_sep.as_ref().map(|x| x.as_str()).unwrap_or("\n\n"),
++                        ) {
+                             errs.push(e)
+                         }
+                     } else {
+@@ -378,11 +381,9 @@ impl<'p> ExportFile<'p> {
+                         )));
+                     }
+                 }
+- 
+             });
+-        } else {
+-            if self.config.print_axioms {
+-                errs.push(Box::<dyn Error>::from("Unable to print axioms"));
++            if let Err(e) = pp_destination.flush() {
++                errs.push(e);
+             }
+         }
+         errs
+diff --git a/src/tests/pretty_printer.rs b/src/tests/pretty_printer.rs
+index 658e0e7..0f579c7 100644
+--- a/src/tests/pretty_printer.rs
++++ b/src/tests/pretty_printer.rs
+@@ -47,3 +47,128 @@ fn lambda_does_not_group_nonconsecutive_styles() -> Result<(), Box<dyn Error>> {
+     assert_eq!(actual, "fun (a : Type 0) {b : Type 0} (c d : Type 0) => Prop");
+     Ok(())
+ }
++
++fn make_single_axiom_export(ax_name: &str) -> String {
++    format!(
++        "{{\"meta\":{{\"format\":{{\"version\":\"3.1.0\"}},\"exporter\":{{\"name\":\"lean4export\",\"version\":\"3.1.0\"}},\"lean\":{{\"version\":\"4.33.1\",\"githash\":\"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\"}}}}}}\n{{\"in\":1,\"str\":{{\"pre\":0,\"str\":\"{ax_name}\"}}}}\n{{\"ie\":0,\"sort\":0}}\n{{\"axiom\":{{\"name\":1,\"levelParams\":[],\"type\":0,\"isUnsafe\":false}}}}\n"
++    )
++}
++
++#[test]
++fn w2_1_no_unable_to_print_axioms_when_pp_disabled() -> Result<(), Box<dyn Error>> {
++    use crate::util::{Config, NameComponent};
++    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos();
++    let dir = std::env::temp_dir().join(format!("nanoda_w2_1_nopp_{}_{}", std::process::id(), nanos));
++    std::fs::create_dir(&dir)?;
++    let exp_path = dir.join("propext.export");
++    std::fs::write(&exp_path, make_single_axiom_export("propext"))?;
++    let cfg = Config {
++        export_file_path: Some(exp_path.clone()),
++        use_stdin: false,
++        permitted_axioms: Some(vec!["propext".to_owned()]),
++        unpermitted_axiom_hard_error: true,
++        nat_extension: false,
++        string_extension: false,
++        pp_declars: None,
++        pp_options: crate::pretty_printer::PpOptions::default(),
++        unknown_pp_declar_hard_error: true,
++        pp_output_path: None,
++        pp_to_stdout: false,
++        num_threads: 1,
++        print_success_message: true,
++        print_axioms: true,
++        unsafe_permit_all_axioms: false,
++        axioms_json_path: None,
++        stack_size_bytes: crate::util::default_stack_size_bytes(),
++    };
++    let res = cfg.to_export_file();
++    let _ = std::fs::remove_file(&exp_path);
++    let _ = std::fs::remove_dir(&dir);
++    let (export_file, skipped) = res?;
++    assert!(skipped.is_empty());
++    export_file.check_all_declars();
++    let pp_errs = export_file.pp_selected_declars(None);
++    assert!(pp_errs.is_empty(), "expected 0 pp_errs, got {pp_errs:?}");
++    assert_eq!(export_file.exported_axiom_names(), vec!["propext".to_owned()]);
++    assert_eq!(export_file.exported_axiom_components(), vec![vec![NameComponent::Str("propext".to_owned())]]);
++    Ok(())
++}
++
++#[test]
++fn w2_1_pp_to_file_flushes_nonempty_axioms() -> Result<(), Box<dyn Error>> {
++    use crate::util::Config;
++    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos();
++    let dir = std::env::temp_dir().join(format!("nanoda_w2_1_file_{}_{}", std::process::id(), nanos));
++    std::fs::create_dir(&dir)?;
++    let exp_path = dir.join("propext.export");
++    let pp_path = dir.join("pp_out.txt");
++    std::fs::write(&exp_path, make_single_axiom_export("propext"))?;
++    let cfg = Config {
++        export_file_path: Some(exp_path.clone()),
++        use_stdin: false,
++        permitted_axioms: Some(vec!["propext".to_owned()]),
++        unpermitted_axiom_hard_error: true,
++        nat_extension: false,
++        string_extension: false,
++        pp_declars: None,
++        pp_options: crate::pretty_printer::PpOptions::default(),
++        unknown_pp_declar_hard_error: true,
++        pp_output_path: Some(pp_path.clone()),
++        pp_to_stdout: false,
++        num_threads: 1,
++        print_success_message: true,
++        print_axioms: true,
++        unsafe_permit_all_axioms: false,
++        axioms_json_path: None,
++        stack_size_bytes: crate::util::default_stack_size_bytes(),
++    };
++    let mut dest = cfg.get_pp_destination()?;
++    let (export_file, skipped) = cfg.to_export_file()?;
++    assert!(skipped.is_empty());
++    export_file.check_all_declars();
++    let pp_errs = export_file.pp_selected_declars(dest.as_mut());
++    assert!(pp_errs.is_empty(), "expected 0 pp_errs, got {pp_errs:?}");
++    let contents = std::fs::read_to_string(&pp_path)?;
++    drop(dest);
++    let _ = std::fs::remove_file(&pp_path);
++    let _ = std::fs::remove_file(&exp_path);
++    let _ = std::fs::remove_dir(&dir);
++    assert!(contents.contains("propext"), "flushed pp output missing propext: {contents:?}");
++    Ok(())
++}
++
++#[test]
++fn b3_single_component_dotted_axiom_rejected() -> Result<(), Box<dyn Error>> {
++    use crate::util::Config;
++    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos();
++    let dir = std::env::temp_dir().join(format!("nanoda_b3_spoof_{}_{}", std::process::id(), nanos));
++    std::fs::create_dir(&dir)?;
++    let exp_path = dir.join("spoof.export");
++    // Single-component name `«Quot.sound»` must NOT match two-component `Quot.sound`!
++    std::fs::write(&exp_path, make_single_axiom_export("Quot.sound"))?;
++    let cfg = Config {
++        export_file_path: Some(exp_path.clone()),
++        use_stdin: false,
++        permitted_axioms: Some(vec!["Quot.sound".to_owned()]),
++        unpermitted_axiom_hard_error: true,
++        nat_extension: false,
++        string_extension: false,
++        pp_declars: None,
++        pp_options: crate::pretty_printer::PpOptions::default(),
++        unknown_pp_declar_hard_error: true,
++        pp_output_path: None,
++        pp_to_stdout: false,
++        num_threads: 1,
++        print_success_message: true,
++        print_axioms: true,
++        unsafe_permit_all_axioms: false,
++        axioms_json_path: None,
++        stack_size_bytes: crate::util::default_stack_size_bytes(),
++    };
++    let res = cfg.to_export_file();
++    let _ = std::fs::remove_file(&exp_path);
++    let _ = std::fs::remove_dir(&dir);
++    let err = res.err().expect("expected single-component «Quot.sound» to be rejected");
++    assert!(err.to_string().contains("unpermitted axiom"), "unexpected error: {err}");
++    Ok(())
++}
+diff --git a/src/tests/util.rs b/src/tests/util.rs
+index c2a297c..28a4491 100644
+--- a/src/tests/util.rs
++++ b/src/tests/util.rs
+@@ -30,6 +30,7 @@ pub(crate) fn test_get_export_file<'p>(config_path: Option<&Path>) -> Result<(Ex
+             print_success_message: true,
+             print_axioms: true,
+             unsafe_permit_all_axioms: false,
++            axioms_json_path: None,
+             stack_size_bytes: crate::util::default_stack_size_bytes()
+         },
+         Some(config_path) => Config::try_from(config_path)?,
+diff --git a/src/util.rs b/src/util.rs
+index b153acf..e8ed065 100644
+--- a/src/util.rs
++++ b/src/util.rs
+@@ -23,7 +23,7 @@ use std::path::{Path, PathBuf};
+ use std::sync::Arc;
+ use std::ops::{ Shl, Shr };
+ use std::convert::TryFrom;
+-use serde::Deserialize;
++use serde::{Deserialize, Serialize};
+ 
+ pub(crate) const fn default_true() -> bool { true }
+ 
+@@ -214,6 +214,14 @@ impl<'t> ExprCache<'t> {
+     }
+ }
+ 
++/// Tagged component of a Lean 4 hierarchical `Name` preserving exact structural identity.
++#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize)]
++#[serde(rename_all = "lowercase")]
++pub enum NameComponent {
++    Str(String),
++    Num(u64),
++}
++
+ pub struct ExportFile<'p> {
+     /// The underlying storage for `Name`, `Level`, and `Expr` items (and Strings).
+     pub(crate) dag: LeanDag<'p>,
+@@ -265,6 +273,79 @@ impl<'p> ExportFile<'p> {
+         F: FnOnce(&mut PrettyPrinter<'_, '_, 'p>) -> A, {
+         self.with_ctx(|ctx| ctx.with_pp(f))
+     }
++
++    /// Return the exact root-to-leaf tagged component sequence of a `Name` in the export DAG.
++    pub fn name_components(&self, n: NamePtr<'p>) -> Vec<NameComponent> {
++        let mut rev = Vec::new();
++        let mut cur = n;
++        loop {
++            match self.dag.names.get_index(cur.idx()).copied().expect("invalid export NamePtr") {
++                Name::Anon => break,
++                Name::Str(pfx, sfx, _) => {
++                    let s = self.dag.strings.get_index(sfx.idx()).expect("invalid export StringPtr");
++                    rev.push(NameComponent::Str(s.as_ref().to_owned()));
++                    cur = pfx;
++                }
++                Name::Num(pfx, num, _) => {
++                    rev.push(NameComponent::Num(num));
++                    cur = pfx;
++                }
++            }
++        }
++        rev.reverse();
++        rev
++    }
++
++    /// Format a tagged component sequence canonically (escaping empty or dot-containing segments).
++    pub fn format_name_components(comps: &[NameComponent]) -> String {
++        if comps.is_empty() {
++            return "«»".to_owned();
++        }
++        comps
++            .iter()
++            .map(|c| match c {
++                NameComponent::Str(s) => {
++                    if s.is_empty() || s.contains('.') {
++                        format!("«{s}»")
++                    } else {
++                        s.clone()
++                    }
++                }
++                NameComponent::Num(n) => n.to_string(),
++            })
++            .collect::<Vec<_>>()
++            .join(".")
++    }
++
++    /// Return the sorted list of exact tagged component sequences for all axioms admitted to the environment.
++    pub fn exported_axiom_components(&self) -> Vec<Vec<NameComponent>> {
++        let mut out: Vec<Vec<NameComponent>> = self
++            .declars
++            .iter()
++            .filter_map(|(name, decl)| match decl {
++                crate::env::Declar::Axiom { .. } => Some(self.name_components(*name)),
++                _ => None,
++            })
++            .collect();
++        out.sort();
++        out
++    }
++
++    /// Return the sorted display names of all axioms admitted to the environment.
++    pub fn exported_axiom_names(&self) -> Vec<String> {
++        let mut out: Vec<String> = self
++            .exported_axiom_components()
++            .iter()
++            .map(|c| Self::format_name_components(c))
++            .collect();
++        out.sort();
++        out
++    }
++
++    /// Return the number of interned expressions stored in the export file DAG.
++    pub fn unique_expr_count(&self) -> usize {
++        self.dag.exprs.len()
++    }
+ }
+ 
+ /// A structure representing the memory context used for an individual `TypeChecker`.
+@@ -949,6 +1030,10 @@ pub struct Config {
+     /// This is checked so as to be mutually exclusive with any of the axiom allow list/whitelist features.
+     #[serde(default)]
+     pub unsafe_permit_all_axioms: bool,
++
++    /// Optional path to atomically write a structured JSON verification & axiom receipt.
++    #[serde(default)]
++    pub axioms_json_path: Option<PathBuf>,
+ }
+ 
+ impl TryFrom<&Path> for Config {
+@@ -985,10 +1070,24 @@ pub enum PpDestination {
+ 
+ impl PpDestination {
+     pub(crate) fn stdout() -> Self { Self::Stdout(BufWriter::new(std::io::stdout())) }
+-    pub(crate) fn write_line(&mut self, s: String, sep: &str) -> Result<usize, Box<dyn Error>> {
++    pub(crate) fn write_line(&mut self, s: String, sep: &str) -> Result<(), Box<dyn Error>> {
++        match self {
++            PpDestination::File(f) => {
++                f.write_all(s.as_bytes())?;
++                f.write_all(sep.as_bytes())?;
++                Ok(())
++            }
++            PpDestination::Stdout(f) => {
++                f.write_all(s.as_bytes())?;
++                f.write_all(sep.as_bytes())?;
++                Ok(())
++            }
++        }
++    }
++    pub(crate) fn flush(&mut self) -> Result<(), Box<dyn Error>> {
+         match self {
+-            PpDestination::File(f) => f.write(s.as_bytes()).and_then(|_| f.write(sep.as_bytes())).map_err(Box::from),
+-            PpDestination::Stdout(f) => f.write(s.as_bytes()).and_then(|_| f.write(sep.as_bytes())).map_err(Box::from),
++            PpDestination::File(f) => f.flush().map_err(Box::from),
++            PpDestination::Stdout(f) => f.flush().map_err(Box::from),
+         }
+     }
+ }
+@@ -996,7 +1095,7 @@ impl PpDestination {
+ impl Config {
+     pub fn get_pp_destination(&self) -> Result<Option<PpDestination>, Box<dyn Error>> {
+         if let Some(pathbuf) = self.pp_output_path.as_ref() {
+-            match OpenOptions::new().write(true).truncate(false).open(pathbuf) {
++            match OpenOptions::new().create(true).write(true).truncate(true).open(pathbuf) {
+                 Ok(file) => Ok(Some(PpDestination::File(BufWriter::new(file)))),
+                 Err(e) => Err(Box::from(format!("Failed to open pretty printer destination file: {:?}", e))),
+             }
+-- 
+2.50.1.windows.1
+

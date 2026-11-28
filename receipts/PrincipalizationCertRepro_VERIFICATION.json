@@ -1,0 +1,50 @@
+{
+  "module": "PrincipalizationCertRepro",
+  "source_file": "c_lean/repros/PrincipalizationCertRepro.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "targets": [
+    "PrincipalizationRepro.witness"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 0.512,
+    "stdout": "",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 1.088,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 0.653,
+    "stdout": "<written to PrincipalizationCertRepro.export>",
+    "stderr": "",
+    "bytes": 22669,
+    "sha256": "c658c0596622d9d1cfe6a7d3d25682b29ac74dda61c1b3d530fd5a9ff9df202a"
+  },
+  "con_leche_verified": {
+    "exit": 2,
+    "sec": 0.023,
+    "stdout": "",
+    "stderr": "con-leche: declined: in-process model of PrincipalizationRepro.PCert: reflexive member PrincipalizationRepro.PCert (--verified)\n"
+  },
+  "con_ron_verified": {
+    "exit": 2,
+    "sec": 0.01,
+    "stdout": "",
+    "stderr": "con-ron: declined: in-process model of PrincipalizationRepro.PCert: reflexive member PrincipalizationRepro.PCert (--verified)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 0.014,
+    "stdout": "Checked 16 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 31,
+  "source_sha256": "d2e6021af0adc631797908ed53a7fcbb25ba9564209df753ed0952b261e8bdd6",
+  "olean_sha256": "1ba8cc21e1ff7912b0e8506df2ae2fce90d41566f97f6fa0f33cae703602f73c",
+  "all_five_passed": false
+}

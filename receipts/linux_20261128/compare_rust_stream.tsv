@@ -1,0 +1,4 @@
+export	passed	sha256_eq	bytes_eq	lines_eq	counts_eq	axioms_eq	liveness_eq	all_semantic_fields_eq	linux_ms	linux_mib_s	windows_ms	windows_mib_s	proof_only_pct	modeled_ratio
+DVRConductorNoGoingUp	True	True	True	True	True	True	True	True	530	64.86	368	93.42	60.95	2.46
+KroneckerFpCert	True	True	True	True	True	True	True	True	1471	65.91	1010	95.93	66.0	2.88
+PostRHAbelianClosure	True	True	True	True	True	True	True	True	6364	69.92	5004	88.93	74.65	3.83

@@ -1,0 +1,35 @@
+{
+  "uname": {
+    "system": "Linux",
+    "node": "<host>",
+    "release": "7.0.0-38-generic",
+    "version": "#38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "os_release": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo",
+  "cpu_count": 64,
+  "meminfo_head": {
+    "MemTotal": "65819588 kB",
+    "MemFree": "17306184 kB",
+    "MemAvailable": "42347368 kB",
+    "Buffers": "195484 kB",
+    "Cached": "28478892 kB",
+    "SwapCached": "0 kB",
+    "Active": "17211872 kB",
+    "Inactive": "24420616 kB",
+    "Active(anon)": "12513240 kB",
+    "Inactive(anon)": "7799140 kB"
+  },
+  "vm_overcommit_memory": "0",
+  "vm_overcommit_ratio": "50",
+  "tools": {
+    "python3": "Python 3.14.4",
+    "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "git": "git version 2.53.0",
+    "lean": "ERR: Command '['lean', '--version']' returned non-zero exit status 1."
+  }
+}

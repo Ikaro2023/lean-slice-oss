@@ -1,0 +1,511 @@
+{
+  "exports": {
+    "dvr": {
+      "upstream_unpatched": {
+        "label": "dvr_upstream_unpatched",
+        "export_file": "DVRConductorNoGoingUp.export",
+        "export_mib": 34.38,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 1.367,
+        "peak_working_set_mib": 51.21,
+        "peak_commit_mib": 66.49,
+        "disk_arena_mib": 0.0,
+        "leftover_arena_files": [],
+        "stdout": "Checked 8410 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+        "stderr": "",
+        "axioms_json": null
+      },
+      "ram": {
+        "label": "dvr_ram",
+        "export_file": "DVRConductorNoGoingUp.export",
+        "export_mib": 34.38,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 1.387,
+        "peak_working_set_mib": 51.29,
+        "peak_commit_mib": 66.08,
+        "disk_arena_mib": 0.0,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 8410 declarations with no errors",
+        "stderr": "NANODA_STATS declars=8410 unique_exprs=629021 disk_arena=false disk_arena_bytes=0 theorem_unfolds=94",
+        "axioms_json": {
+          "declarations_checked": 8410,
+          "disk_arena_bytes": 0,
+          "disk_arena_enabled": false,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 94,
+          "unique_exprs": 629021,
+          "unsafe_permit_all_axioms": false
+        }
+      },
+      "disk": {
+        "label": "dvr_disk",
+        "export_file": "DVRConductorNoGoingUp.export",
+        "export_mib": 34.38,
+        "disk_arena_requested": true,
+        "exit_code": 0,
+        "elapsed_sec": 1.514,
+        "peak_working_set_mib": 41.76,
+        "peak_commit_mib": 13.79,
+        "disk_arena_mib": 32.0,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 8410 declarations with no errors",
+        "stderr": "NANODA_STATS declars=8410 unique_exprs=629021 disk_arena=true disk_arena_bytes=33554432 theorem_unfolds=94",
+        "axioms_json": {
+          "declarations_checked": 8410,
+          "disk_arena_bytes": 33554432,
+          "disk_arena_enabled": true,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 94,
+          "unique_exprs": 629021,
+          "unsafe_permit_all_axioms": false
+        }
+      }
+    },
+    "kronecker": {
+      "upstream_unpatched": {
+        "label": "kronecker_upstream_unpatched",
+        "export_file": "KroneckerFpCert.export",
+        "export_mib": 96.98,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 5.619,
+        "peak_working_set_mib": 111.44,
+        "peak_commit_mib": 131.88,
+        "disk_arena_mib": 0.0,
+        "leftover_arena_files": [],
+        "stdout": "Checked 20441 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+        "stderr": "",
+        "axioms_json": null
+      },
+      "ram": {
+        "label": "kronecker_ram",
+        "export_file": "KroneckerFpCert.export",
+        "export_mib": 96.98,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 6.324,
+        "peak_working_set_mib": 111.51,
+        "peak_commit_mib": 131.21,
+        "disk_arena_mib": 0.0,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 20441 declarations with no errors",
+        "stderr": "NANODA_STATS declars=20441 unique_exprs=1769373 disk_arena=false disk_arena_bytes=0 theorem_unfolds=258",
+        "axioms_json": {
+          "declarations_checked": 20441,
+          "disk_arena_bytes": 0,
+          "disk_arena_enabled": false,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 258,
+          "unique_exprs": 1769373,
+          "unsafe_permit_all_axioms": false
+        }
+      },
+      "disk": {
+        "label": "kronecker_disk",
+        "export_file": "KroneckerFpCert.export",
+        "export_mib": 96.98,
+        "disk_arena_requested": true,
+        "exit_code": 0,
+        "elapsed_sec": 6.467,
+        "peak_working_set_mib": 111.91,
+        "peak_commit_mib": 31.52,
+        "disk_arena_mib": 88.0,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 20441 declarations with no errors",
+        "stderr": "NANODA_STATS declars=20441 unique_exprs=1769373 disk_arena=true disk_arena_bytes=92274688 theorem_unfolds=258",
+        "axioms_json": {
+          "declarations_checked": 20441,
+          "disk_arena_bytes": 92274688,
+          "disk_arena_enabled": true,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 258,
+          "unique_exprs": 1769373,
+          "unsafe_permit_all_axioms": false
+        }
+      }
+    },
+    "postrh": {
+      "upstream_unpatched": {
+        "label": "postrh_upstream_unpatched",
+        "export_file": "PostRHAbelianClosure.export",
+        "export_mib": 445.01,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 47.599,
+        "peak_working_set_mib": 734.12,
+        "peak_commit_mib": 1020.05,
+        "disk_arena_mib": 0.0,
+        "leftover_arena_files": [],
+        "stdout": "Checked 63537 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+        "stderr": "",
+        "axioms_json": null
+      },
+      "ram": {
+        "label": "postrh_ram",
+        "export_file": "PostRHAbelianClosure.export",
+        "export_mib": 445.01,
+        "disk_arena_requested": false,
+        "exit_code": 0,
+        "elapsed_sec": 44.324,
+        "peak_working_set_mib": 734.19,
+        "peak_commit_mib": 1020.07,
+        "disk_arena_mib": 0.0,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 63537 declarations with no errors",
+        "stderr": "NANODA_STATS declars=63537 unique_exprs=8233903 disk_arena=false disk_arena_bytes=0 theorem_unfolds=1211",
+        "axioms_json": {
+          "declarations_checked": 63537,
+          "disk_arena_bytes": 0,
+          "disk_arena_enabled": false,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 1211,
+          "unique_exprs": 8233903,
+          "unsafe_permit_all_axioms": false
+        }
+      },
+      "disk": {
+        "label": "postrh_disk",
+        "export_file": "PostRHAbelianClosure.export",
+        "export_mib": 445.01,
+        "disk_arena_requested": true,
+        "exit_code": 0,
+        "elapsed_sec": 46.978,
+        "peak_working_set_mib": 436.25,
+        "peak_commit_mib": 69.7,
+        "disk_arena_mib": 384.0,
+        "leftover_arena_files": [],
+        "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 63537 declarations with no errors",
+        "stderr": "NANODA_STATS declars=63537 unique_exprs=8233903 disk_arena=true disk_arena_bytes=402653184 theorem_unfolds=1211",
+        "axioms_json": {
+          "declarations_checked": 63537,
+          "disk_arena_bytes": 402653184,
+          "disk_arena_enabled": true,
+          "exported_axiom_components": [
+            [
+              {
+                "str": "Classical"
+              },
+              {
+                "str": "choice"
+              }
+            ],
+            [
+              {
+                "str": "Quot"
+              },
+              {
+                "str": "sound"
+              }
+            ],
+            [
+              {
+                "str": "propext"
+              }
+            ]
+          ],
+          "exported_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "nanoda_version": "0.4.32",
+          "permitted_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "pretty_printer_errors": 0,
+          "skipped_axioms": [],
+          "theorem_unfolds": 1211,
+          "unique_exprs": 8233903,
+          "unsafe_permit_all_axioms": false
+        }
+      }
+    }
+  },
+  "policy_controls": {
+    "ram_permitted": {
+      "label": "policy_ram_permitted_sorryAx",
+      "export_file": "schema_valid_sorryAx.export",
+      "export_mib": 0.0,
+      "disk_arena_requested": false,
+      "exit_code": 0,
+      "elapsed_sec": 0.03,
+      "peak_working_set_mib": 4.77,
+      "peak_commit_mib": 0.74,
+      "disk_arena_mib": 0.0,
+      "leftover_arena_files": [],
+      "stdout": "Exported axioms: [\"sorryAx\"]\nChecked 1 declarations with no errors",
+      "stderr": "NANODA_STATS declars=1 unique_exprs=1 disk_arena=false disk_arena_bytes=0 theorem_unfolds=0",
+      "axioms_json": {
+        "declarations_checked": 1,
+        "disk_arena_bytes": 0,
+        "disk_arena_enabled": false,
+        "exported_axiom_components": [
+          [
+            {
+              "str": "sorryAx"
+            }
+          ]
+        ],
+        "exported_axioms": [
+          "sorryAx"
+        ],
+        "nanoda_version": "0.4.32",
+        "permitted_axioms": [
+          "sorryAx"
+        ],
+        "pretty_printer_errors": 0,
+        "skipped_axioms": [],
+        "theorem_unfolds": 0,
+        "unique_exprs": 1,
+        "unsafe_permit_all_axioms": false
+      }
+    },
+    "ram_forbidden": {
+      "label": "policy_ram_forbidden_sorryAx",
+      "export_file": "schema_valid_sorryAx.export",
+      "export_mib": 0.0,
+      "disk_arena_requested": false,
+      "exit_code": 1,
+      "elapsed_sec": 0.013,
+      "peak_working_set_mib": 4.66,
+      "peak_commit_mib": 0.75,
+      "disk_arena_mib": 0.0,
+      "leftover_arena_files": [],
+      "stdout": "",
+      "stderr": "Error: export file declares unpermitted axiom \"sorryAx\"\n\nrun with `-h` or `--help` for help",
+      "axioms_json": null
+    },
+    "disk_permitted": {
+      "label": "policy_disk_permitted_sorryAx",
+      "export_file": "schema_valid_sorryAx.export",
+      "export_mib": 0.0,
+      "disk_arena_requested": true,
+      "exit_code": 0,
+      "elapsed_sec": 0.017,
+      "peak_working_set_mib": 4.82,
+      "peak_commit_mib": 0.75,
+      "disk_arena_mib": 9.0,
+      "leftover_arena_files": [],
+      "stdout": "Exported axioms: [\"sorryAx\"]\nChecked 1 declarations with no errors",
+      "stderr": "NANODA_STATS declars=1 unique_exprs=1 disk_arena=true disk_arena_bytes=9437184 theorem_unfolds=0",
+      "axioms_json": {
+        "declarations_checked": 1,
+        "disk_arena_bytes": 9437184,
+        "disk_arena_enabled": true,
+        "exported_axiom_components": [
+          [
+            {
+              "str": "sorryAx"
+            }
+          ]
+        ],
+        "exported_axioms": [
+          "sorryAx"
+        ],
+        "nanoda_version": "0.4.32",
+        "permitted_axioms": [
+          "sorryAx"
+        ],
+        "pretty_printer_errors": 0,
+        "skipped_axioms": [],
+        "theorem_unfolds": 0,
+        "unique_exprs": 1,
+        "unsafe_permit_all_axioms": false
+      }
+    },
+    "disk_forbidden": {
+      "label": "policy_disk_forbidden_sorryAx",
+      "export_file": "schema_valid_sorryAx.export",
+      "export_mib": 0.0,
+      "disk_arena_requested": true,
+      "exit_code": 1,
+      "elapsed_sec": 0.014,
+      "peak_working_set_mib": 4.7,
+      "peak_commit_mib": 0.74,
+      "disk_arena_mib": 0.0,
+      "leftover_arena_files": [],
+      "stdout": "",
+      "stderr": "Error: export file declares unpermitted axiom \"sorryAx\"\n\nrun with `-h` or `--help` for help",
+      "axioms_json": null
+    }
+  }
+}

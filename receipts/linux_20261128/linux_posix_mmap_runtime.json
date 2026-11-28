@@ -1,0 +1,117 @@
+{
+  "lean_sysroot": "/home/<user>/.elan/toolchains/leanprover--lean4---v4.33.1",
+  "tests": {
+    "leanxray_linux_live": {
+      "passed": true,
+      "output": {
+        "structures_with_unprojected_fields": 1,
+        "structures_scanned": 1,
+        "scope_note": "Advisory syntactic projection/eliminator/constructor audit only; every candidate slimming still requires recompiling and kernel-checking the affected closure.",
+        "root": "readUsed",
+        "module": "SmokeXRay",
+        "missing_decls_count": 0,
+        "kernel_proj_pairs_seen": 1,
+        "cone_size": 4,
+        "audits": [
+          {
+            "unprojectedFields": [
+              "unusedField"
+            ],
+            "unprojectedCount": 1,
+            "totalFields": 2,
+            "structName": "DemoPair",
+            "projectedFields": [
+              "usedField"
+            ],
+            "projectedCount": 1,
+            "projectedByKernelProj": [
+              "usedField"
+            ],
+            "projectedByConst": [
+              "usedField"
+            ],
+            "isProp": false,
+            "eliminatorsUsedInCone": [],
+            "ctorUsedInCone": false,
+            "advisoryNoProjOrListedElimInCone": true
+          }
+        ],
+        "advisory_no_proj_elim_ctor_count": 1
+      }
+    },
+    "posix_mmap_fast_path": {
+      "passed": true,
+      "stderr": "ZeroCommitSlice [POSIX]: mapped=1 bytes=6848 fallbacks=0\nZeroCommitSlice [POSIX MAP_PRIVATE]: mapped=1 bytes=6848 fallbacks=0",
+      "receipt": {
+        "total_elapsed_ms": 1126,
+        "tool": "SliceFrontendV2_OSS",
+        "status": "OK",
+        "setup_path": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/setup.json",
+        "modules_total": 1,
+        "modules_reused_existing": 0,
+        "modules_compiled": 1,
+        "modules": [
+          {
+            "source": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/src/SliceLeaf.lean",
+            "output": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/out/SliceLeaf.olean",
+            "olean_bytes": 5368,
+            "module": "SliceLeaf",
+            "elapsed_ms": 1077,
+            "action": "compiled"
+          }
+        ],
+        "manifest_path": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/manifest.tsv",
+        "lean_version": "4.33.1"
+      }
+    },
+    "reuse_manifest_accounting": {
+      "passed": true,
+      "receipt": {
+        "total_elapsed_ms": 49,
+        "tool": "SliceFrontendV2_OSS",
+        "status": "OK",
+        "setup_path": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/setup.json",
+        "modules_total": 1,
+        "modules_reused_existing": 1,
+        "modules_compiled": 0,
+        "modules": [
+          {
+            "source": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/src/SliceLeaf.lean",
+            "output": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/out/SliceLeaf.olean",
+            "olean_bytes": 5368,
+            "module": "SliceLeaf",
+            "elapsed_ms": 0,
+            "action": "reused_existing"
+          }
+        ],
+        "manifest_path": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/manifest.tsv",
+        "lean_version": "4.33.1"
+      }
+    },
+    "posix_symlink_escape_rejected_to_stock_fallback": {
+      "passed": true,
+      "stderr": "",
+      "receipt": {
+        "total_elapsed_ms": 1118,
+        "tool": "SliceFrontendV2_OSS",
+        "status": "OK",
+        "setup_path": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/setup_esc.json",
+        "modules_total": 1,
+        "modules_reused_existing": 0,
+        "modules_compiled": 1,
+        "modules": [
+          {
+            "source": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/src/EscapeLeaf.lean",
+            "output": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/out/EscapeLeaf.olean",
+            "olean_bytes": 4472,
+            "module": "EscapeLeaf",
+            "elapsed_ms": 1071,
+            "action": "compiled"
+          }
+        ],
+        "manifest_path": "/tmp/lsoss_20261128/s6c_lean_D2D3D4_clang/tmp/lean_posix_rt_zvt2tkjc/manifest_esc.tsv",
+        "lean_version": "4.33.1"
+      }
+    }
+  }
+}

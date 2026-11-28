@@ -1,0 +1,44 @@
+{
+  "declarations_checked": 8410,
+  "disk_arena_bytes": 0,
+  "disk_arena_enabled": false,
+  "exported_axiom_components": [
+    [
+      {
+        "str": "Classical"
+      },
+      {
+        "str": "choice"
+      }
+    ],
+    [
+      {
+        "str": "Quot"
+      },
+      {
+        "str": "sound"
+      }
+    ],
+    [
+      {
+        "str": "propext"
+      }
+    ]
+  ],
+  "exported_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nanoda_version": "0.4.32",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pretty_printer_errors": 0,
+  "skipped_axioms": [],
+  "theorem_unfolds": 94,
+  "unique_exprs": 629021,
+  "unsafe_permit_all_axioms": false
+}

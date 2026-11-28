@@ -1,0 +1,56 @@
+{
+  "dvr": {
+    "export_file": "DVRConductorNoGoingUp.export",
+    "exit_code": 0,
+    "elapsed_sec": 2.205,
+    "ablation_summary": {
+      "ablation": "disable_theorem_unfold",
+      "blocked_theorem_unfold_attempts": 34,
+      "failed_declarations": 0,
+      "failed_samples": [],
+      "passed_declarations": 8410,
+      "total_declarations": 8410
+    },
+    "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 8410 declarations with no errors",
+    "stderr_tail": "NANODA_ABLATION total=8410 failed=0 blocked_attempts=34\nNANODA_STATS declars=8410 unique_exprs=629021 disk_arena=false disk_arena_bytes=0 theorem_unfolds=0"
+  },
+  "kronecker": {
+    "export_file": "KroneckerFpCert.export",
+    "exit_code": 0,
+    "elapsed_sec": 8.702,
+    "ablation_summary": {
+      "ablation": "disable_theorem_unfold",
+      "blocked_theorem_unfold_attempts": 136,
+      "failed_declarations": 0,
+      "failed_samples": [],
+      "passed_declarations": 20441,
+      "total_declarations": 20441
+    },
+    "stdout": "Exported axioms: [\"Classical.choice\", \"Quot.sound\", \"propext\"]\nChecked 20441 declarations with no errors",
+    "stderr_tail": "NANODA_ABLATION total=20441 failed=0 blocked_attempts=136\nNANODA_STATS declars=20441 unique_exprs=1769373 disk_arena=false disk_arena_bytes=0 theorem_unfolds=0"
+  },
+  "postrh": {
+    "export_file": "PostRHAbelianClosure.export",
+    "exit_code": 101,
+    "elapsed_sec": 63.325,
+    "ablation_summary": {
+      "ablation": "disable_theorem_unfold",
+      "blocked_theorem_unfold_attempts": 473,
+      "failed_declarations": 2,
+      "failed_samples": [
+        {
+          "declaration": "Rat.instEncodable._proof_3",
+          "panic": "assertion failed: self.def_eq(u, v)"
+        },
+        {
+          "declaration": "Rat.instEncodable",
+          "panic": "assertion failed: self.def_eq(u, v)"
+        }
+      ],
+      "passed_declarations": 63535,
+      "total_declarations": 63537
+    },
+    "stdout": "",
+    "stderr_tail": "thread 'thread_0' (2831879) panicked at src/tc.rs:1036:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'thread_0' (2831879) panicked at src/tc.rs:1036:71:\nassertion failed: self.def_eq(u, v)\nNANODA_ABLATION total=63537 failed=2 blocked_attempts=473\n\nthread 'thread_0' (2831879) panicked at src/tc.rs:192:13:\nNANODA_DISABLE_THEOREM_UNFOLD ablation: 2 of 63537 declarations failed"
+  }
+}

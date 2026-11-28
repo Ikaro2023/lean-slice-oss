@@ -1,0 +1,73 @@
+{
+  "stage3_rust_stream_all_semantic_eq": true,
+  "stage4_nanoda_receipts_identical": 6,
+  "stage4_nanoda_receipts_total": 6,
+  "stage4_nanoda_differences": [],
+  "stage4_ab_rows": 9,
+  "stage4_ab_all_rc0": true,
+  "stage4_ab_stdout_eq_windows": 9,
+  "stage4_disk_mode_visible_arena_files_max": 0,
+  "stage4_disk_mode_leftovers": 0,
+  "stage4_policy_controls": {
+    "ram_permitted": {
+      "rc": 0,
+      "tail": "Exported axioms: [\"sorryAx\"]\nChecked 1 declarations with no errors NANODA_STATS declars=1 unique_exprs=1 disk_arena=false disk_arena_bytes=0 theorem_unfolds=0"
+    },
+    "ram_forbidden": {
+      "rc": 1,
+      "tail": "Error: export file declares unpermitted axiom \"sorryAx\"\n\nrun with `-h` or `--help` for help"
+    },
+    "disk_permitted": {
+      "rc": 0,
+      "tail": "orted axioms: [\"sorryAx\"]\nChecked 1 declarations with no errors NANODA_STATS declars=1 unique_exprs=1 disk_arena=true disk_arena_bytes=9437184 theorem_unfolds=0"
+    },
+    "disk_forbidden": {
+      "rc": 1,
+      "tail": "Error: export file declares unpermitted axiom \"sorryAx\"\n\nrun with `-h` or `--help` for help"
+    }
+  },
+  "ab_dvr_disk_vs_ram_RssAnon_pct": 24.4,
+  "ab_dvr_disk_vs_ram_maxrss_pct": 85.9,
+  "ab_dvr_disk_vs_ram_time_pct": 110.7,
+  "ab_kronecker_disk_vs_ram_RssAnon_pct": 16.0,
+  "ab_kronecker_disk_vs_ram_maxrss_pct": 94.4,
+  "ab_kronecker_disk_vs_ram_time_pct": 105.9,
+  "ab_postrh_disk_vs_ram_RssAnon_pct": 11.7,
+  "ab_postrh_disk_vs_ram_maxrss_pct": 83.3,
+  "ab_postrh_disk_vs_ram_time_pct": 110.2,
+  "stage2_o02_positive_passed": true,
+  "stage2_o02_top_keys_linux": [
+    "negative_tests",
+    "positive_audit"
+  ],
+  "stage2_o02_top_keys_receipt": [
+    "negative_tests",
+    "positive_audit"
+  ],
+  "stage5_ablation": {
+    "dvr": {
+      "rc": 0,
+      "total": 8410,
+      "failed": 0,
+      "blocked": 34,
+      "failed_names": []
+    },
+    "kronecker": {
+      "rc": 0,
+      "total": 20441,
+      "failed": 0,
+      "blocked": 136,
+      "failed_names": []
+    },
+    "postrh": {
+      "rc": 101,
+      "total": 63537,
+      "failed": 2,
+      "blocked": 473,
+      "failed_names": [
+        "Rat.instEncodable._proof_3",
+        "Rat.instEncodable"
+      ]
+    }
+  }
+}

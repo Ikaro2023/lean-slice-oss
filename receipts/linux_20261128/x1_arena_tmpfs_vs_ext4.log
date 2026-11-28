@@ -1,0 +1,10 @@
+start_utc=2026-11-28T12:05:03Z bin_sha256=4abeb254ff27afcc9b625f7fb471382f22cc982825476a17792886129c3ac777
+arena_fs=tmpfs rc=0 peak_KiB RssAnon=61388 RssFile=2120 RssShmem=389572 VmHWM=453808 maxrss_KiB=453808 wall=1:13.05 arena_left=no
+Checked 63537 declarations with no errors
+NANODA_STATS declars=63537 unique_exprs=8233903 disk_arena=true disk_arena_bytes=402653184 theorem_unfolds=1211
+arena_fs=ext4 rc=0 peak_KiB RssAnon=61984 RssFile=390312 RssShmem=1076 VmHWM=453836 maxrss_KiB=453836 wall=1:14.67 arena_left=no
+Checked 63537 declarations with no errors
+NANODA_STATS declars=63537 unique_exprs=8233903 disk_arena=true disk_arena_bytes=402653184 theorem_unfolds=1211
+end_utc=2026-11-28T12:07:30Z
+cgroup_memory_peak=1029849088 oom_kill=0
+RUN_DONE

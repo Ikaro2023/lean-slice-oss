@@ -1,0 +1,46 @@
+{
+  "experiment": "theorem_unfold_ablation_windows",
+  "patch": "0004-TEST-ONLY-ablation-disable-theorem-unfold.patch (applied on top of pinned upstream 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929 + official 0001..0003 patches)",
+  "mechanism": "Under NANODA_DISABLE_THEOREM_UNFOLD=1, TypeChecker::get_applied_def and TypeChecker::unfold_def return None for Declar::Theorem (treating previously checked theorems as body-less opaques), while check_all_declars_serial wraps each declaration in catch_unwind to count exact hard failures.",
+  "exports": {
+    "dvr": {
+      "export_file": "DVRConductorNoGoingUp.export",
+      "exit_code": 0,
+      "elapsed_sec": 1.379,
+      "total_declarations": 8410,
+      "passed_declarations": 8410,
+      "failed_declarations": 0,
+      "blocked_theorem_unfold_attempts": 34,
+      "failed_samples": []
+    },
+    "kronecker": {
+      "export_file": "KroneckerFpCert.export",
+      "exit_code": 0,
+      "elapsed_sec": 5.188,
+      "total_declarations": 20441,
+      "passed_declarations": 20441,
+      "failed_declarations": 0,
+      "blocked_theorem_unfold_attempts": 136,
+      "failed_samples": []
+    },
+    "postrh": {
+      "export_file": "PostRHAbelianClosure.export",
+      "exit_code": 101,
+      "elapsed_sec": 40.376,
+      "total_declarations": 63537,
+      "passed_declarations": 63535,
+      "failed_declarations": 2,
+      "blocked_theorem_unfold_attempts": 473,
+      "failed_samples": [
+        {
+          "declaration": "Rat.instEncodable._proof_3",
+          "panic": "assertion failed: self.def_eq(u, v)"
+        },
+        {
+          "declaration": "Rat.instEncodable",
+          "panic": "assertion failed: self.def_eq(u, v)"
+        }
+      ]
+    }
+  }
+}

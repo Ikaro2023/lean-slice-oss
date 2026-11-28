@@ -1,0 +1,88 @@
+{
+  "tool": "lean-export-stream",
+  "tool_version": "0.2.0",
+  "file": "DVRConductorNoGoingUp.export",
+  "bytes": 36050250,
+  "size_mib": 34.38,
+  "lines": 685168,
+  "elapsed_ms": 368,
+  "throughput_mib_s": 93.42,
+  "sha256": "f395d7c92f79109383c2e9de0245381a4ac2327198b180297e9afdebb9419721",
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "counts": {
+    "axiom": 3,
+    "def": 2611,
+    "expr_table": 629021,
+    "inductive": 355,
+    "level_table": 307,
+    "meta": 1,
+    "name_table": 48196,
+    "opaque": 3,
+    "quotient": 4,
+    "theorem": 4667
+  },
+  "effective_permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_found": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_found_components": [
+    [
+      {
+        "kind": "str",
+        "value": "Classical"
+      },
+      {
+        "kind": "str",
+        "value": "choice"
+      }
+    ],
+    [
+      {
+        "kind": "str",
+        "value": "Quot"
+      },
+      {
+        "kind": "str",
+        "value": "sound"
+      }
+    ],
+    [
+      {
+        "kind": "str",
+        "value": "propext"
+      }
+    ]
+  ],
+  "unpermitted_axioms": [],
+  "errors_count": 0,
+  "errors_sample": [],
+  "passed": true,
+  "liveness": {
+    "total_exprs": 629021,
+    "retained_non_proof_exprs": 245619,
+    "theorem_proof_only_exprs": 383402,
+    "shared_proof_only_exprs_ge2_thms": 31280,
+    "theorem_proof_only_pct": 60.95,
+    "modeled_serialized_peak_exprs": 255801,
+    "modeled_serialized_expr_ratio": 2.46,
+    "note": "Serialized structural expression-count model: retained non-proof expressions plus largest single-theorem proof-only closure (ignoring execution order, byte sizes, and OS paging; shared_proof_only_exprs_ge2_thms counts nodes shared across >=2 theorem closures)."
+  }
+}

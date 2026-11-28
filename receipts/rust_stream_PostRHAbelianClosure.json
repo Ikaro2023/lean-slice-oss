@@ -1,0 +1,88 @@
+{
+  "tool": "lean-export-stream",
+  "tool_version": "0.2.0",
+  "file": "PostRHAbelianClosure.export",
+  "bytes": 466622145,
+  "size_mib": 445.01,
+  "lines": 8690891,
+  "elapsed_ms": 5004,
+  "throughput_mib_s": 88.93,
+  "sha256": "7aee0d83e5d73bef6ccdc1aeb867e8d4ee162b3ee419565ce1c8fc5da3a394cb",
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "counts": {
+    "axiom": 3,
+    "def": 11553,
+    "expr_table": 8233903,
+    "inductive": 1044,
+    "level_table": 2916,
+    "meta": 1,
+    "name_table": 392722,
+    "opaque": 48,
+    "quotient": 4,
+    "theorem": 48697
+  },
+  "effective_permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_found": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_found_components": [
+    [
+      {
+        "kind": "str",
+        "value": "Classical"
+      },
+      {
+        "kind": "str",
+        "value": "choice"
+      }
+    ],
+    [
+      {
+        "kind": "str",
+        "value": "Quot"
+      },
+      {
+        "kind": "str",
+        "value": "sound"
+      }
+    ],
+    [
+      {
+        "kind": "str",
+        "value": "propext"
+      }
+    ]
+  ],
+  "unpermitted_axioms": [],
+  "errors_count": 0,
+  "errors_sample": [],
+  "passed": true,
+  "liveness": {
+    "total_exprs": 8233903,
+    "retained_non_proof_exprs": 2086939,
+    "theorem_proof_only_exprs": 6146964,
+    "shared_proof_only_exprs_ge2_thms": 746406,
+    "theorem_proof_only_pct": 74.65,
+    "modeled_serialized_peak_exprs": 2149017,
+    "modeled_serialized_expr_ratio": 3.83,
+    "note": "Serialized structural expression-count model: retained non-proof expressions plus largest single-theorem proof-only closure (ignoring execution order, byte sizes, and OS paging; shared_proof_only_exprs_ge2_thms counts nodes shared across >=2 theorem closures)."
+  }
+}

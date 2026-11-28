@@ -1,0 +1,10 @@
+export	variant	rc	linux_sec	windows_sec	linux_maxrss_mib	linux_RssAnon_mib	linux_VmData_mib	linux_minflt	linux_majflt	windows_peak_ws_mib	windows_peak_commit_mib	disk_arena_mib	max_visible_arena_files	arena_dir_after_exit	leftover_files	stdout_eq_windows
+dvr	upstream_unpatched	0	2.096	1.367	46.61	44.75	90.34	13797	0	51.21	66.49	0.0	0	False	0	True
+dvr	ram	0	2.256	1.387	46.58	44.76	90.35	13801	0	51.29	66.08	0.0	0	False	0	True
+dvr	disk	0	2.498	1.514	40.01	10.91	45.63	15654	0	41.76	13.79	32.0	0	False	0	True
+kronecker	upstream_unpatched	0	8.239	5.619	112.31	111.15	154.0	33256	0	111.44	131.88	0.0	0	False	0	True
+kronecker	ram	0	8.982	6.324	112.82	111.11	153.95	33092	0	111.51	131.21	0.0	0	False	0	True
+kronecker	disk	0	9.51	6.467	106.45	17.73	54.92	38586	0	111.91	31.52	88.0	0	False	0	True
+postrh	upstream_unpatched	0	60.195	47.599	532.16	526.86	812.48	171891	0	734.12	1020.05	0.0	0	False	0	True
+postrh	ram	0	65.244	44.324	532.28	526.72	812.61	171956	0	734.19	1020.07	0.0	0	False	0	True
+postrh	disk	0	71.868	46.978	443.44	61.86	102.81	208705	0	436.25	69.7	384.0	0	False	0	True

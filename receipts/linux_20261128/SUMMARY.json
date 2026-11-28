@@ -1,0 +1,42 @@
+{
+  "testkit": "lean_slice_oss_linux_testkit_20261128.zip",
+  "testkit_sha256": "dc3921a3c1d58bda03a06984a9a1b6def0c15ad1dd021f0015ab5cb78b8cf90b",
+  "verified_utc": "2026-11-28T11:35:23Z/2026-11-28T12:07:30Z",
+  "host": {
+    "os": "Ubuntu 26.04.1",
+    "kernel": "7.0.0-38-generic",
+    "cpu": "AMD EPYC 7713P (64 threads)",
+    "ram_gib": 62,
+    "swap": false,
+    "gcc": "15.2.0",
+    "clang": "Ubuntu 21.1.8",
+    "make": "4.4.1",
+    "rust": "1.96.0",
+    "git": "2.53.0",
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "overall": "PASS_WITH_DEVIATIONS",
+  "deviations": ["D1 stage5 runner git index refresh", "D2 link -lleanshared", "D3 absolute clang path", "D4 Makefile ABI header include"],
+  "stages": {
+    "1_env_sha256sums": {"status": "PASS", "as_shipped": true},
+    "2_python": {"status": "PASS", "as_shipped": true, "unittest": "8/8", "tampers_rejected": "12/12", "o02_equal_to_receipt_except": ["peak_py_traced_heap_mib 6.750 vs 6.738"]},
+    "3_rust_stream": {"status": "PASS", "as_shipped": true, "cargo_test": "2/2 (valid + 16 tampers)", "exports_semantic_equal_to_receipts": "3/3"},
+    "4_nanoda": {"status": "PASS", "as_shipped": true, "strict_git_apply": "3/3", "cargo_test": "58/58", "summaries_identical_to_receipts": "6/6", "ab_stdout_equal_windows": "9/9", "disk_visible_arena_files_max": 0, "disk_leftovers": 0, "sorryAx_controls": "4/4"},
+    "5_ablation": {"status": "FAIL_AS_SHIPPED__PASS_WITH_D1", "results": {
+      "DVRConductorNoGoingUp": {"declarations": 8410, "failed": 0, "blocked_unfold_attempts": 34, "rc": 0},
+      "KroneckerFpCert": {"declarations": 20441, "failed": 0, "blocked_unfold_attempts": 136, "rc": 0},
+      "PostRHAbelianClosure": {"declarations": 63537, "failed": 2, "blocked_unfold_attempts": 473, "rc": 101, "failed_declarations": ["Rat.instEncodable._proof_3", "Rat.instEncodable"], "panic": "assertion failed: self.def_eq(u, v) at src/tc.rs:1036"}}},
+    "6a_build_gcc": {"status": "FAIL_AS_SHIPPED__PASS_WITH_D2"},
+    "6b_build_clang": {"status": "FAIL_AS_SHIPPED__PASS_WITH_D2_D3"},
+    "6c_makefile": {"status": "FAIL_AS_SHIPPED__PASS_WITH_D2_D4", "clean_protection": "OK"},
+    "6d_live_posix": {"status": "PASS_WITH_D2", "tests": "4/4", "fast_path": "ZeroCommitSlice [POSIX]: mapped=1 bytes=6848 fallbacks=0", "reuse": "compiled=0 reused_existing=1", "symlink_escape": "no fast path, stock fallback, rc 0 (stderr empty: shim returns before atexit registration)"},
+    "7_summary": {"status": "PASS", "run": "R3"}
+  },
+  "supplementary_X1_arena_rss_mib": {
+    "tmpfs": {"RssAnon": 59.9, "RssFile": 2.1, "RssShmem": 380.4, "VmHWM": 443.2},
+    "ext4": {"RssAnon": 60.5, "RssFile": 381.2, "RssShmem": 1.1, "VmHWM": 443.2}
+  },
+  "published": false
+}

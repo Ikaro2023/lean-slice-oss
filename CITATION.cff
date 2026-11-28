@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: "lean-slice-oss: ZeroCommitSlice, LeanXRay, and Streaming Verification Tooling for Million-Declaration Lean 4 Proofs"
+message: "If you use this software or its benchmark methodology, please cite it using these metadata."
+type: software
+license: Apache-2.0
+version: "2.0.0"
+date-released: "2026-11-28"
+authors:
+  - family-names: "Kadlec"
+    given-names: "Robert"
+    email: "kadlecr@mail.muni.cz"
+    affiliation: "Masaryk University, Brno, Czech Republic"
+    orcid: "https://orcid.org/0009-0003-9245-8130"
+    alias: "Ikaro2023"
+abstract: >-
+  Unified open-source engineering suite for million-declaration Lean 4 formal proof auditing,
+  zero-commit read-only .olean compilation on 32 GiB workstations (ZeroCommitSlice),
+  native .olean structure projection/eliminator auditing (LeanXRayDump),
+  source-level Cooper-Harvey-Kennedy dominator and extraction scanning (lean_dag_audit),
+  single-pass streaming lean4export 3.1.0 verification and proof-body liveness analysis
+  (lean-export-stream v0.2.0 in Rust + stream_export_audit in Python), and a 3-patch
+  series for upstream nanoda_lib 0.4.32 (commit 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929)
+  providing a file-backed mmap ExprStore arena, W2-1 axiom reporting with tagged Lean name
+  components, and single-file disk_arena_dir support.
+keywords:
+  - Lean 4
+  - formal verification
+  - dependency slicing
+  - dominator trees
+  - Cooper-Harvey-Kennedy
+  - streaming export auditor
+  - zero-commit mmap
+  - nanoda_lib
+preferred-citation:
+  type: article
+  title: "LeanXRay, ZeroCommitSlice, and Bounded-Memory Verification: Dominator Auditing, Zero-Commit Compilation, and Streaming Proof-Body Analysis for Million-Declaration Lean 4 Proofs"
+  authors:
+    - family-names: "Kadlec"
+      given-names: "Robert"
+      orcid: "https://orcid.org/0009-0003-9245-8130"
+  year: 2026
+  month: 11
+  notes: "Bundled tool paper at paper/leanxray_tool_paper.pdf (AI-assisted engineering disclosed in AI_DISCLOSURE_AND_PROVENANCE.md)."

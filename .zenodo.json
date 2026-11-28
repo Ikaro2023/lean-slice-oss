@@ -1,0 +1,23 @@
+{
+  "title": "lean-slice-oss v2.1.0 (LeanXRay): Zero-Commit-Slice Portable Kernel Auditing and Tool Paper for Lean 4",
+  "description": "Release v2.1.0 of lean-slice-oss (LeanXRay), including the standalone C/Rust/Python streaming Lean 4 export auditor, ReadonlyArchive_portable.c, Lean 4.33.1 five-checker reproduction receipts, nanoda patches A/B, and the accompanying tool paper.",
+  "upload_type": "software",
+  "version": "2.1.0",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Kadlec, Robert",
+      "affiliation": "Masaryk University, Brno, Czech Republic",
+      "orcid": "0009-0003-9245-8130"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "proof kernel",
+    "export format",
+    "LeanXRay",
+    "nanoda",
+    "ZeroCommitSlice"
+  ]
+}

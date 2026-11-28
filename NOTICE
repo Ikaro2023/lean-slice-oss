@@ -1,0 +1,24 @@
+lean-slice-oss (ZeroCommitSlice, LeanXRay, lean_dag_audit, lean-export-stream, and nanoda_lib patches)
+Copyright 2026 Robert Kadlec (Masaryk University, Brno, Czech Republic; kadlecr@mail.muni.cz; ORCID 0009-0003-9245-8130)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.
+
+AI-Assisted Development Notice:
+Portions of this repository were authored, refactored, and adversarially audited with
+multi-AI coding agents (Gemini/Antigravity, OpenAI Codex, Anthropic Claude) under the
+human direction, review, and copyright ownership of Robert Kadlec. See
+AI_DISCLOSURE_AND_PROVENANCE.md for complete provenance and audit reports.
+
+Third-Party Notices:
+- Patches in `rust/nanoda_patches/` target upstream `nanoda_lib` 0.4.32, commit
+  `0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929` (Apache-2.0, https://github.com/ammkrn/nanoda_lib).
+- `c_lean/ReadonlyArchive_portable.c` and `c_lean/SliceFrontendV2_OSS.lean` interface
+  with Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`
+  (Apache-2.0, https://github.com/leanprover/lean4).
+- Benchmark receipts cite publicly released Lean 4 formalization archives:
+  - L. Alpöge, Lean 4 Formalization of the Riemann Hypothesis (archive revision
+    `79c751e0b0a5ea3bbfc20198c852fa85f28661e6`),
+  - L. Sernau, `lsernau/grh-lean` (Apache-2.0, https://github.com/lsernau/grh-lean),
+  - G. V. Chudnovsky, arXiv:2610.26539 (Apache-2.0, `OAI.NumberTheory.PiExponent`).

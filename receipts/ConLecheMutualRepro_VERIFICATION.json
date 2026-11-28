@@ -1,0 +1,50 @@
+{
+  "module": "ConLecheMutualRepro",
+  "source_file": "c_lean/repros/ConLecheMutualRepro.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "targets": [
+    "ConLecheRepro.sampleTree_nonempty"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 16.316,
+    "stdout": "",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 1.659,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 0.614,
+    "stdout": "<written to ConLecheMutualRepro.export>",
+    "stderr": "",
+    "bytes": 47638,
+    "sha256": "cc0a8fb785a039f0e780b8c6e748e207fbf899f3e8cd0a22117afc9854932c30"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 0.053,
+    "stdout": "con-leche: accepted 24 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: ConLecheRepro.CertTree (14 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 0.057,
+    "stdout": "con-ron: accepted 24 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: ConLecheRepro.CertTree (14 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 0.059,
+    "stdout": "Checked 46 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 28,
+  "source_sha256": "041989675d1ffdd7ebac9105768503e2dcf3d0a0210809c2843557af1e9e514f",
+  "olean_sha256": "9400c2b31088a0aa579d4fd69eaee2f270b31b1ea24a263fd823f343107fb06b",
+  "all_five_passed": true
+}

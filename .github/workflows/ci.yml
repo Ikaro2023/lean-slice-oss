@@ -1,0 +1,72 @@
+name: lean-slice-oss CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-and-rust:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install Python dependencies
+        run: python -m pip install -r python/requirements.txt
+      - name: Run Python CLI & negative test suite
+        run: python -m unittest discover -s python/tests -p "test_*.py" -v
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.python-version == '3.12'
+      - name: Test Rust streaming export auditor & liveness engine (-D warnings)
+        if: matrix.python-version == '3.12'
+        working-directory: rust/lean-export-stream
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo test --release
+
+  nanoda-patches-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Clone pinned upstream nanoda_lib 0.4.32 (0da9f98f), apply 3-patch series, test and build
+        run: |
+          set -euo pipefail
+          git clone --no-checkout https://github.com/ammkrn/nanoda_lib.git /tmp/nanoda_upstream
+          git -C /tmp/nanoda_upstream -c core.autocrlf=false checkout 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+          for p in "$PWD"/rust/nanoda_patches/000*.patch; do
+            echo "Checking & applying $p"
+            git -C /tmp/nanoda_upstream -c core.autocrlf=false apply --check --whitespace=error "$p"
+            git -C /tmp/nanoda_upstream -c core.autocrlf=false apply "$p"
+          done
+          cargo test --manifest-path /tmp/nanoda_upstream/Cargo.toml --release
+          cargo build --manifest-path /tmp/nanoda_upstream/Cargo.toml --release --bin nanoda_bin
+
+  posix-lean-4331-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned Lean 4.33.1 via elan and build ABI-verified SliceFrontendV2_OSS & LeanXRayDump
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          SYSROOT="$(lean --print-prefix)"
+          python3 -B c_lean/build.py --lean-sysroot "$SYSROOT" --cc "${{ matrix.cc }}"
+          mkdir -p /tmp/leanxray_smoke
+          printf 'structure S where\n  a : Nat\n  b : Nat\ndef useA (s : S) : Nat := s.a\n' > /tmp/leanxray_smoke/Smoke.lean
+          lean -R /tmp/leanxray_smoke -o /tmp/leanxray_smoke/Smoke.olean /tmp/leanxray_smoke/Smoke.lean
+          LEAN_PATH="/tmp/leanxray_smoke" ./c_lean/build/LeanXRayDump Smoke useA S > /tmp/leanxray_smoke/out.json
+          grep -q '"b"' /tmp/leanxray_smoke/out.json
